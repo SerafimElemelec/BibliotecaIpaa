@@ -1,7 +1,10 @@
 ﻿using BibliotecaIpaa.Controllers.ConnectionString;
 using BibliotecaIpaa.Models;
+using BibliotecaIpaa.Repositorios.DTOs;
 using Dapper;
 using System.Collections.Generic;
+using System.Reflection;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
 
 public class TurmaRepository : BaseRepository
@@ -30,19 +33,25 @@ public class TurmaRepository : BaseRepository
             );
         }
     }
-    public async Task<IEnumerable<Turma>> GetAll1()
-   => await QueryAsync<Turma>(
-       @"SELECT
+    public async Task<IEnumerable<TurmaListaDTO>> GetAll1()
+    {
+        var conn = _connectionFactory.CreateConnection();
+
+        string sql = @"SELECT
                 T.Id,
                 T.Nome,
-                C.Nome[Classe],
-                P.Nome[Período]
+                C.Id AS IdClasse,
+                C.Nome AS Classe,
+                P.Id AS IdPeriodo,
+                P.Nome AS Periodo
             FROM Turma T
             INNER JOIN Classe C ON T.IdClasse = C.Id
             INNER JOIN Periodo P ON T.IdPeriodo = P.Id
-            ORDER BY T.Id DESC;"
+            ORDER BY T.Id DESC;
+        ";
 
-            );
+        return await conn.QueryAsync<TurmaListaDTO>(sql);
+    }
 
     public async Task<Turma> GetById(int id)
         => await QueryFirstAsync<Turma>("SELECT * FROM Turma WHERE Id = @Id", new { Id = id });

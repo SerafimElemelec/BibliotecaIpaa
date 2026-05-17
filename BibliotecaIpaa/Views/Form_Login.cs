@@ -9,9 +9,8 @@ namespace BibliotecaIpaa.Views
 {
     public partial class Form_Login : Form
     {
-        private readonly AuthService _service;
-        private readonly UsuarioService _NovoService;
-
+        //private readonly AuthService _service;
+        //private readonly UsuarioService _NovoService;
         public Form_Login()
         {
             InitializeComponent();

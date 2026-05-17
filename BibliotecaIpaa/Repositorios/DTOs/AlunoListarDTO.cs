@@ -7,7 +7,7 @@ namespace BibliotecaIpaa.Repositorios.DTOs
         public int Id { get; set; }
         public string Nome { get; set; }
         public string SobreNome { get; set; }
-        public string NumeroMatricula { get; set; }
+        public string NumeroEstudante { get; set; }
         public string Classe { get; set; }
         public string Periodo { get; set; }
         public string Turma { get; set; }

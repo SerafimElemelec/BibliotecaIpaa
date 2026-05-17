@@ -135,42 +135,36 @@ namespace BibliotecaIpaa.Views
 
         private void btn_produtos_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Sem permissão", "Erro de acesso", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
+            AbrirPainelConteudo(new FormListaAddClasses());
+            panel_detalhes_relatorios.Visible = false;
+            panel_datalhes_devolucoes.Visible = false;
+            panel_vendas_detalhes.Visible = false;
 
-            //AbrirPainelConteudo(new FormListaAddClasses());
-            //panel_detalhes_relatorios.Visible = false;
-            //panel_datalhes_devolucoes.Visible = false;
-            //panel_vendas_detalhes.Visible = false;
         }
 
         private void BtnPeriodos_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Sem permissão", "Erro de acesso", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
-
-            //AbrirPainelConteudo(new FormListaAddPeriodo());
-            //panel_detalhes_relatorios.Visible = false;
-            //panel_datalhes_devolucoes.Visible = false;
-            //panel_vendas_detalhes.Visible = false;
+            AbrirPainelConteudo(new FormListaAddPeriodo());
+            panel_detalhes_relatorios.Visible = false;
+            panel_datalhes_devolucoes.Visible = false;
+            panel_vendas_detalhes.Visible = false;
         }
 
         private void BtnLivrosAutores_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Sem permissão", "Erro de acesso", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
-
-            //AbrirPainelConteudo(new FormListaDataLivroAutor());
-            //panel_detalhes_relatorios.Visible = false;
-            //panel_datalhes_devolucoes.Visible = false;
-            //panel_vendas_detalhes.Visible = false;
+            AbrirPainelConteudo(new FormListaDataLivroAutor());
+            panel_detalhes_relatorios.Visible = false;
+            panel_datalhes_devolucoes.Visible = false;
+            panel_vendas_detalhes.Visible = false;
         }
 
         private void BtnEmprestimos_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Sem permissão", "Erro de acesso", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
-
-            //AbrirPainelConteudo(new FormListaEmprestimo());
-            //panel_detalhes_relatorios.Visible = false;
-            //panel_datalhes_devolucoes.Visible = false;
-            //panel_vendas_detalhes.Visible = false;
+            AbrirPainelConteudo(new FormListaEmprestimo());
+            panel_detalhes_relatorios.Visible = false;
+            panel_datalhes_devolucoes.Visible = false;
+            panel_vendas_detalhes.Visible = false;
+           
         }
 
         private void BtnUsuarios_Click(object sender, EventArgs e)

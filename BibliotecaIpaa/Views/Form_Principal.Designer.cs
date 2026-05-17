@@ -573,7 +573,6 @@
             // 
             this.btn_produtos.BackColor = System.Drawing.Color.Transparent;
             this.btn_produtos.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btn_produtos.Enabled = false;
             this.btn_produtos.FlatAppearance.BorderSize = 0;
             this.btn_produtos.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.btn_produtos.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -641,7 +640,6 @@
             // 
             this.BtnTurmas.BackColor = System.Drawing.Color.Transparent;
             this.BtnTurmas.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnTurmas.Enabled = false;
             this.BtnTurmas.FlatAppearance.BorderSize = 0;
             this.BtnTurmas.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.BtnTurmas.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));

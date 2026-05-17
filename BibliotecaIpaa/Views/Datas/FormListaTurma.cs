@@ -1,13 +1,7 @@
 ﻿using BibliotecaIpaa.Controllers.ConnectionString;
 using BibliotecaIpaa.Views.AddDatas;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace BibliotecaIpaa.Views.Datas
@@ -23,7 +17,7 @@ namespace BibliotecaIpaa.Views.Datas
             InitializeComponent();
 
             _service = new TurmaService(new TurmaRepository(new ConnectionFactory()));
-            
+
             CarregarTurma();
         }
         public async void CarregarTurma()
@@ -34,6 +28,10 @@ namespace BibliotecaIpaa.Views.Datas
 
             DGV.ClearSelection();
             DGV.CurrentCell = null;
+
+
+            DGV.Columns["IdClasse"].Visible = false;
+            DGV.Columns["IdPeriodo"].Visible = false;
         }
         private void BtnCadastrar_Click(object sender, EventArgs e)
         {
@@ -101,26 +99,64 @@ namespace BibliotecaIpaa.Views.Datas
                 }
                 formTurma.StartPosition = FormStartPosition.Manual;
                 formTurma.Location = new Point(formX, formY);
-                formTurma.Show();
+
 
                 if (DGV.SelectedRows.Count > 0)
                 {
-                    formTurma.labelId.Text = DGV.CurrentRow.Cells[0].Value.ToString();
-                    formTurma.TextTurma.Text = DGV.CurrentRow.Cells[1].Value.ToString();
-                    formTurma.TextClasse.Text = DGV.CurrentRow.Cells[2].Value.ToString();
-                    formTurma.TextPeriodo.Text = DGV.CurrentRow.Cells[3].Value.ToString();
-                    
+                    formTurma._turmaIdSelecionada = Convert.ToInt32(DGV.CurrentRow.Cells["Id"].Value);
+                    formTurma.TextTurma.Text = DGV.CurrentRow.Cells["Nome"].Value.ToString();
+
+                    formTurma.IdClasseSelecionada = Convert.ToInt32(DGV.CurrentRow.Cells["IdClasse"].Value);
+
+                    formTurma.IdPeriodoSelecionado = Convert.ToInt32(DGV.CurrentRow.Cells["IdPeriodo"].Value);
+
 
                     formTurma.BtnCadastrar.Visible = false;
                     formTurma.BtnAtualizar.Visible = true;
                     formTurma.labelnfo.Text = "Atualizar turma";
                 }
-                else {
+                else
+                {
                     MessageBox.Show("Selecione a Turma que pretende atualizar e tente novamente!", "Falha ao atualizar", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
                 }
                 formTurma.FormClosed += (s, args) => { formTurma = null; };
                 formTurma.FormClosed += FormTurma_FormClosed;
+
+                formTurma.Show();
             }
+        }
+
+        private async void BtnEliminar_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (DGV.CurrentRow == null) return;
+
+                int id = Convert.ToInt32(DGV.CurrentRow.Cells["Id"].Value);
+
+                var confirm = MessageBox.Show(
+                    "Deseja eliminar esta turma?",
+                    "Confirmação",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (confirm == DialogResult.Yes)
+                {
+                    var service = new TurmaService(new TurmaRepository(new ConnectionFactory()));
+
+                    await service.Remover(id);
+
+                    MessageBox.Show("Turma eliminado!");
+
+                    CarregarTurma();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+
+
         }
     }
 }

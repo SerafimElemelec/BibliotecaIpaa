@@ -12,23 +12,13 @@ namespace BibliotecaIpaa.Views.Datas
         public FormListaAddClasses()
         {
             InitializeComponent();
-            toolTip1.SetToolTip(btn_cadastrar, "Registrar");
-            toolTip1.SetToolTip(btn_atualizar, "Atualizar");
-            toolTip1.SetToolTip(btn_eliminar, "Eliminar");
 
             _service = new ClasseService(new ClasseRepository(new ConnectionFactory()));
 
-            DGVClasses.CellEndEdit += DGVClasses_CellEndEdit;
             CarregarClasses();
         }
         private void FormListaAddClasses_Load(object sender, EventArgs e)
         {
-            DGVClasses.ReadOnly = false;
-            DGVClasses.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            DGVClasses.MultiSelect = false;
-            DGVClasses.EditMode = DataGridViewEditMode.EditOnEnter;
-
-            //DGVClasses.Columns["Id"].ReadOnly = true;
         }
         public async void CarregarClasses()
         {
@@ -59,19 +49,12 @@ namespace BibliotecaIpaa.Views.Datas
                 MessageBox.Show(ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+     
         private async void btn_atualizar_Click(object sender, EventArgs e)
         {
             try
             {
-                if (DGVClasses.CurrentRow == null)
-                {
-                    MessageBox.Show("Selecione uma classe.");
-                    return;
-                }
-
-                var idValue = DGVClasses.CurrentRow.Cells["Id"].Value;
-
-                if (idValue == null)
+                if (_classeIdSelecionada <= 0)
                 {
                     MessageBox.Show("ID inválido.");
                     return;
@@ -79,20 +62,19 @@ namespace BibliotecaIpaa.Views.Datas
 
                 var classe = new Classe
                 {
-                    Id = Convert.ToInt32(idValue),
+                    Id = _classeIdSelecionada,
                     Nome = TextClasse.Text
                 };
 
                 await _service.Atualizar(classe);
 
                 MessageBox.Show("Classe atualizada com sucesso!");
-                TextClasse.Text = "";
 
                 CarregarClasses();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(ex.Message);
             }
         }
 
@@ -136,45 +118,18 @@ namespace BibliotecaIpaa.Views.Datas
                 MessageBox.Show(ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-        private void DGVClasses_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        private void DGVClasses_CellDoubleClick_1(object sender, DataGridViewCellEventArgs e)
         {
-            if (DGVClasses.CurrentRow == null) return;
+            if (e.RowIndex < 0)
+                return;
 
-            _classeIdSelecionada = Convert.ToInt32(DGVClasses.CurrentRow.Cells[0].Value.ToString());
-            TextClasse.Text = DGVClasses.CurrentRow.Cells[1].Value.ToString();
+            var row = DGVClasses.Rows[e.RowIndex];
 
-        }
-        private async void DGVClasses_CellEndEdit(object sender, DataGridViewCellEventArgs e)
-        {
-            //try
-            //{
-            //    var row = DGVClasses.Rows[e.RowIndex];
+            _classeIdSelecionada = Convert.ToInt32(row.Cells["Id"].Value);
+            TextClasse.Text = row.Cells["Nome"].Value.ToString();
 
-            //    var id = Convert.ToInt32(row.Cells["Id"].Value);
-            //    var nome = row.Cells["Nome"].Value?.ToString();
-
-            //    if (string.IsNullOrWhiteSpace(nome))
-            //    {
-            //        MessageBox.Show("Nome não pode ser vazio.");
-            //        return;
-            //    }
-
-            //    var classe = new Classe
-            //    {
-            //        Id = id,
-            //        Nome = nome
-            //    };
-
-            //    await _service.Atualizar(classe);
-
-            //    MessageBox.Show("Atualizado com sucesso!");
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show(ex.Message, "Erro");
-
-            //}
+            btn_atualizar.Visible = true;
+            btn_cadastrar.Visible = false;
         }
     }
 }

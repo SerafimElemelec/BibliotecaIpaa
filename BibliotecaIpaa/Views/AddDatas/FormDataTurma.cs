@@ -4,32 +4,53 @@ using BibliotecaIpaa.Security;
 using BibliotecaIpaa.Services.Auth;
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace BibliotecaIpaa.Views.AddDatas
 {
     public partial class FormDataTurma : Form
     {
-        private int _turmaIdSelecionada;
+        public int _turmaIdSelecionada { get; set; }
+        public int IdClasseSelecionada { get; set; }
+        public int IdPeriodoSelecionado { get; set; }
+
         public FormDataTurma()
         {
             InitializeComponent();
+
+
+            _ = InicializarAsync();
 
             var user = SessionManager.UsuarioLogado;
             AplicarPermissoes(user.Role);
         }
 
+        public async Task InicializarAsync()
+        {
+            await CarregarClasses();
+            await CarregarPeriodos();
+
+            AplicarSelecao();
+        }
+        private void AplicarSelecao()
+        {
+            if (IdClasseSelecionada > 0)
+                TextClasse.SelectedValue = IdClasseSelecionada;
+
+            if (IdPeriodoSelecionado > 0)
+                TextPeriodo.SelectedValue = IdPeriodoSelecionado;
+        }
         private void FormDataTurma_Load(object sender, EventArgs e)
         {
-            CarregarClasses();
-            CarregarPeriodos();
+           
         }
         private void AplicarPermissoes(string role)
         {
             BtnCadastrar.Enabled = Permissoes.PodeCriar(role);
             BtnAtualizar.Enabled = Permissoes.PodeEditar(role);
         }
-        private async void CarregarClasses()
+        private async Task CarregarClasses()
         {
             var service = new ClasseService(new ClasseRepository(new ConnectionFactory()));
 
@@ -38,10 +59,8 @@ namespace BibliotecaIpaa.Views.AddDatas
             TextClasse.DataSource = classes.ToList();
             TextClasse.DisplayMember = "Nome";
             TextClasse.ValueMember = "Id";
-
-            TextClasse.SelectedIndex = -1;
         }
-        private async void CarregarPeriodos()
+        private async Task CarregarPeriodos()
         {
             var service = new PeriodoService(new PeriodoRepository(new ConnectionFactory()));
 
@@ -50,8 +69,6 @@ namespace BibliotecaIpaa.Views.AddDatas
             TextPeriodo.DataSource = periodos.ToList();
             TextPeriodo.DisplayMember = "Nome";
             TextPeriodo.ValueMember = "Id";
-
-            TextPeriodo.SelectedIndex = -1;
         }
         private void BtnEncerrar_Click(object sender, EventArgs e)
         {
@@ -99,7 +116,7 @@ namespace BibliotecaIpaa.Views.AddDatas
                 await service.Atualizar(turma);
 
                 MessageBox.Show("Turma atualizada com sucesso!");
-
+                this.Close();
                 LimparCampos();
             }
             catch (Exception ex)

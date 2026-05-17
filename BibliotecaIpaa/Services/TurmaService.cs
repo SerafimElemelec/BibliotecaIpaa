@@ -1,4 +1,5 @@
 ﻿using BibliotecaIpaa.Models;
+using BibliotecaIpaa.Repositorios.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -12,8 +13,8 @@ public class TurmaService : BaseService
         _repo = repo;
     }
 
-    public Task<IEnumerable<Turma>> Listar()
-        => _repo.GetAll();
+    public Task<IEnumerable<TurmaListaDTO>> Listar()
+        => _repo.GetAll1();
 
     // CRIAR
     public async Task<int> Criar(Turma t)

@@ -28,10 +28,10 @@ public class AlunoService : BaseService
             throw new Exception("Dados do aluno inválidos.");
 
         ValidarNome(a.Nome, "Nome");
-        ValidarNome(a.NumeroMatricula, "Matrícula");
+        ValidarNome(a.NumeroEstudante, "Matrícula");
 
         a.Nome = a.Nome.Trim();
-        a.NumeroMatricula = a.NumeroMatricula.Trim();
+        a.NumeroEstudante = a.NumeroEstudante.Trim();
 
         return await ExecutarComTratamento(() => _repo.Insert(a));
     }
@@ -44,10 +44,10 @@ public class AlunoService : BaseService
 
         ValidarId(a.Id);
         ValidarNome(a.Nome, "Nome");
-        ValidarNome(a.NumeroMatricula, "Matrícula");
+        ValidarNome(a.NumeroEstudante, "Matrícula");
 
         a.Nome = a.Nome.Trim();
-        a.NumeroMatricula = a.NumeroMatricula.Trim();
+        a.NumeroEstudante = a.NumeroEstudante.Trim();
 
         return await ExecutarComTratamento(async () =>
         {

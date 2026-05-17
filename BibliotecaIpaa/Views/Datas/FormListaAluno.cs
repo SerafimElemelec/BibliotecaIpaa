@@ -40,6 +40,14 @@ namespace BibliotecaIpaa.Views.Datas
 
             DGV.ClearSelection();
             DGV.CurrentCell = null;
+
+            string[] ocultar = { "Classe", "Periodo", "IdTurma" };
+
+            foreach (var col in ocultar)
+            {
+                if (DGV.Columns.Contains(col))
+                    DGV.Columns[col].Visible = false;
+            }
         }
         private void BtnCadastrar_Click(object sender, EventArgs e)
         {
@@ -113,7 +121,7 @@ namespace BibliotecaIpaa.Views.Datas
                     formAluno.AlunoId = Convert.ToInt32(DGV.CurrentRow.Cells["Id"].Value);
                     formAluno.TextNome.Text = DGV.CurrentRow.Cells["Nome"].Value.ToString();
                     formAluno.TextSobreNome.Text = DGV.CurrentRow.Cells["Sobrenome"].Value.ToString();
-                    formAluno.TextNumeroMatricula.Text = DGV.CurrentRow.Cells["NumeroMatricula"].Value.ToString();
+                    formAluno.TextNumeroMatricula.Text = DGV.CurrentRow.Cells["NumeroEstudante"].Value.ToString();
 
                     formAluno.IdTurmaSelecionada = Convert.ToInt32(DGV.CurrentRow.Cells["IdTurma"].Value);
                    

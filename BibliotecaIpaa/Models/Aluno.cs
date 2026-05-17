@@ -11,7 +11,7 @@ namespace BibliotecaIpaa.Models
         public string Nome { get; set; }
         public string Sobrenome { get; set; }
 
-        public string NumeroMatricula { get; set; }
+        public string NumeroEstudante { get; set; }
 
         public int IdTurma { get; set; }
 

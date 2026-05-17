@@ -18,7 +18,7 @@ public class AlunoRepository : BaseRepository
             A.Id,
             A.Nome, 
             A.SobreNome, 
-            A.NumeroMatricula,
+            A.NumeroEstudante,
             C.Nome AS Classe,
             P.Nome AS Periodo,
             T.Nome AS Turma,
@@ -76,8 +76,8 @@ public class AlunoRepository : BaseRepository
 
     public async Task<int> Insert(Aluno aluno)
     {
-        string sql = @"INSERT INTO Aluno (Nome, NumeroMatricula, IdTurma, Sobrenome)
-        VALUES (@Nome, @NumeroMatricula, @IdTurma, @Sobrenome);
+        string sql = @"INSERT INTO Aluno (Nome, NumeroEstudante, IdTurma, Sobrenome)
+        VALUES (@Nome, @NumeroEstudante, @IdTurma, @Sobrenome);
         SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
         return await ExecuteScalarAsync(sql, aluno);
@@ -88,7 +88,7 @@ public class AlunoRepository : BaseRepository
         string sql = @"UPDATE Aluno
         SET Nome = @Nome,
             Sobrenome = @Sobrenome,
-            NumeroMatricula = @NumeroMatricula,
+            NumeroEstudante = @NumeroEstudante,
             IdTurma = @IdTurma
         WHERE Id = @Id";
 

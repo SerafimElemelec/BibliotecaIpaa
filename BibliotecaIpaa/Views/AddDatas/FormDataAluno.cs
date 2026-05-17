@@ -24,7 +24,7 @@ namespace BibliotecaIpaa.Views.AddDatas
             TextTurma.DisplayMember = "Nome";
             TextTurma.ValueMember = "Id";
 
-            // AQUI resolve o problema
+            // 
             if (IdTurmaSelecionada > 0)
             {
                 TextTurma.SelectedValue = IdTurmaSelecionada;
@@ -43,7 +43,7 @@ namespace BibliotecaIpaa.Views.AddDatas
                 {
                     Nome = TextNome.Text,
                     Sobrenome = TextSobreNome.Text,
-                    NumeroMatricula = TextNumeroMatricula.Text,
+                    NumeroEstudante = TextNumeroMatricula.Text,
                     IdTurma = Convert.ToInt32(TextTurma.SelectedValue)
                 };
 
@@ -75,7 +75,7 @@ namespace BibliotecaIpaa.Views.AddDatas
                     Id = AlunoId,
                     Nome = TextNome.Text,
                     Sobrenome = TextSobreNome.Text,
-                    NumeroMatricula = TextNumeroMatricula.Text,
+                    NumeroEstudante = TextNumeroMatricula.Text,
                     IdTurma = Convert.ToInt32(TextTurma.SelectedValue)
                 };
 
