@@ -1,4 +1,5 @@
 ﻿using BibliotecaIpaa.Models;
+using BibliotecaIpaa.Repositorios.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -12,8 +13,8 @@ public class LivroService : BaseService
         _repo = repo;
     }
 
-    public Task<IEnumerable<Livro>> Listar()
-        => _repo.GetAll();
+    public async Task<IEnumerable<LivroListarDTO>> Listar()
+        => await _repo.GetAll();
 
     // CRIAR
     public async Task<int> Criar(Livro l)

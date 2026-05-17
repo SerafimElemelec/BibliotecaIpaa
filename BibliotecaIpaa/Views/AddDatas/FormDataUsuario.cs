@@ -1,4 +1,6 @@
-﻿using BibliotecaIpaa.Models;
+﻿using BibliotecaIpaa.Controllers.ConnectionString;
+using BibliotecaIpaa.Models;
+using BibliotecaIpaa.Repositorios;
 using System;
 using System.Windows.Forms;
 
@@ -33,7 +35,8 @@ namespace BibliotecaIpaa.Views.AddDatas
                     Role = TextPerfilUsuario.Text
                 };
 
-                var service = new UsuarioService();
+                var service = new UsuarioService(new UsuarioRepository(new ConnectionFactory()));
+
 
                 await service.Criar(usuario);
 
@@ -60,7 +63,7 @@ namespace BibliotecaIpaa.Views.AddDatas
                     Role = TextPerfilUsuario.Text
                 };
 
-                var service = new UsuarioService();
+                var service = new UsuarioService(new UsuarioRepository(new ConnectionFactory()));
 
                 await service.Atualizar(usuario);
 

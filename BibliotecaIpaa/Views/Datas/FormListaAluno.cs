@@ -1,4 +1,5 @@
-﻿using BibliotecaIpaa.Views.AddDatas;
+﻿using BibliotecaIpaa.Controllers.ConnectionString;
+using BibliotecaIpaa.Views.AddDatas;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,17 +15,37 @@ namespace BibliotecaIpaa.Views.Datas
     public partial class FormListaAluno : Form
     {
         // Campo para armazenar o formulário aberto
-        private FormDataTurma formAluno;
+        private FormDataAluno formAluno;
+        private AlunoService _service;
         public FormListaAluno()
         {
             InitializeComponent();
-        }
+            _service = new AlunoService(new AlunoRepository(new ConnectionFactory()));
+           
+            CarregarAluno();
 
+            //DGV.Columns["Id"].Visible = false;
+            //DGV.Columns["IdTurma"].Visible = false;
+
+
+            //DGV.Columns["NomeTurma"].HeaderText = "Turma";
+            //DGV.Columns["NomeClasse"].HeaderText = "Classe";
+            //DGV.Columns["NomePeriodo"].HeaderText = "Período";
+        }
+        public async void CarregarAluno()
+        {
+            var dados = await _service.Listar();
+
+            DGV.DataSource = dados;
+
+            DGV.ClearSelection();
+            DGV.CurrentCell = null;
+        }
         private void BtnCadastrar_Click(object sender, EventArgs e)
         {
             if (formAluno == null || formAluno.IsDisposed)
             {
-                formAluno = new FormDataTurma();
+                formAluno = new FormDataAluno();
 
                 Point buttonPosition = this.BtnCadastrar.PointToScreen(Point.Empty);
                 int screenWidth = Screen.PrimaryScreen.WorkingArea.Width;
@@ -55,7 +76,7 @@ namespace BibliotecaIpaa.Views.Datas
 
         private void FormAluno_FormClosed(object sender, FormClosedEventArgs e)
         {
-            //throw new NotImplementedException();
+            CarregarAluno();
         }
 
         private void BtnAtualizar_Click(object sender, EventArgs e)
@@ -63,7 +84,7 @@ namespace BibliotecaIpaa.Views.Datas
 
             if (formAluno == null || formAluno.IsDisposed)
             {
-                formAluno = new FormDataTurma();
+                formAluno = new FormDataAluno();
 
                 Point buttonPosition = this.BtnCadastrar.PointToScreen(Point.Empty);
                 int screenWidth = Screen.PrimaryScreen.WorkingArea.Width;
@@ -86,18 +107,19 @@ namespace BibliotecaIpaa.Views.Datas
                 }
                 formAluno.StartPosition = FormStartPosition.Manual;
                 formAluno.Location = new Point(formX, formY);
-                formAluno.Show();
+              
                 if (DGV.SelectedRows.Count > 0)
                 {
-                    formAluno.labelId.Text = DGV.CurrentRow.Cells[0].Value.ToString();
-                    formAluno.TextTurma.Text = DGV.CurrentRow.Cells[1].Value.ToString();
-                    formAluno.TextClasse.Text = DGV.CurrentRow.Cells[2].Value.ToString();
-                    formAluno.TextPeriodo.Text = DGV.CurrentRow.Cells[3].Value.ToString();
+                    formAluno.AlunoId = Convert.ToInt32(DGV.CurrentRow.Cells["Id"].Value);
+                    formAluno.TextNome.Text = DGV.CurrentRow.Cells["Nome"].Value.ToString();
+                    formAluno.TextSobreNome.Text = DGV.CurrentRow.Cells["Sobrenome"].Value.ToString();
+                    formAluno.TextNumeroMatricula.Text = DGV.CurrentRow.Cells["NumeroMatricula"].Value.ToString();
 
-
+                    formAluno.IdTurmaSelecionada = Convert.ToInt32(DGV.CurrentRow.Cells["IdTurma"].Value);
+                   
                     formAluno.BtnCadastrar.Visible = false;
                     formAluno.BtnAtualizar.Visible = true;
-                    formAluno.labelnfo.Text = "Atualizar turma";
+                    formAluno.labelInfo.Text = "Atualizar aluno";
                 }
                 else
                 {
@@ -106,10 +128,38 @@ namespace BibliotecaIpaa.Views.Datas
 
                 formAluno.FormClosed += (s, args) => { formAluno = null; };
                 formAluno.FormClosed += FormAluno_FormClosed;
+                formAluno.Show();
             }
         }
-        private void BtnEliminar_Click(object sender, EventArgs e)
+        private async void BtnEliminar_Click(object sender, EventArgs e)
         {
+            try
+            {
+                if (DGV.CurrentRow == null) return;
+
+                int id = Convert.ToInt32(DGV.CurrentRow.Cells["Id"].Value);
+
+                var confirm = MessageBox.Show(
+                    "Deseja eliminar este aluno?",
+                    "Confirmação",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (confirm == DialogResult.Yes)
+                {
+                    var service = new AlunoService(new AlunoRepository(new ConnectionFactory()));
+
+                    await service.Remover(id);
+
+                    MessageBox.Show("Aluno eliminado!");
+
+                    CarregarAluno();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
 
         }
     }

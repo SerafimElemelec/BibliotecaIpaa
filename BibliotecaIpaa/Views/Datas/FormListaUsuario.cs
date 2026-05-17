@@ -1,4 +1,6 @@
-﻿using System;
+﻿using BibliotecaIpaa.Controllers.ConnectionString;
+using BibliotecaIpaa.Repositorios;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -8,11 +10,30 @@ namespace BibliotecaIpaa.Views.AddDatas
     {
         // Campo para armazenar o formulário aberto
         private FormDataUsuario formUsuario;
+
+        private UsuarioService _service;
+
         public FormListaUsuario()
         {
             InitializeComponent();
-        }
+            _service = new UsuarioService(new UsuarioRepository(new ConnectionFactory()));
 
+        }
+        private void FormListaUsuario_Load(object sender, EventArgs e)
+        {
+            CarregarAluno();
+
+           
+        }
+        public async void CarregarAluno()
+        {
+            var dados = await _service.Listar();
+
+            DGV.DataSource = dados;
+
+            DGV.ClearSelection();
+            DGV.CurrentCell = null;
+        }
         private void BtnCadastrar_Click(object sender, EventArgs e)
         {
             if (formUsuario == null || formUsuario.IsDisposed)
@@ -47,7 +68,7 @@ namespace BibliotecaIpaa.Views.AddDatas
         }
         private void formUsuario_FormClosed(object sender, FormClosedEventArgs e)
         {
-            //throw new NotImplementedException();
+            CarregarAluno();
         }
 
         private void BtnAtualizar_Click(object sender, EventArgs e)
@@ -106,5 +127,7 @@ namespace BibliotecaIpaa.Views.AddDatas
         {
 
         }
+
+      
     }
 }

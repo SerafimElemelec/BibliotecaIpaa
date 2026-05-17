@@ -26,6 +26,9 @@ namespace BibliotecaIpaa.Models
                 return $"{Nome} {Sobrenome}";
             }
         }
+        public string NomeTurma => Turma?.Nome;
+        public string NomeClasse => Turma?.Classe?.Nome;
+        public string NomePeriodo => Turma?.Periodo?.Nome;
     }
 
 }

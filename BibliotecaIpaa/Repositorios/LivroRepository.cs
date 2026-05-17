@@ -1,5 +1,6 @@
 ﻿using BibliotecaIpaa.Controllers.ConnectionString;
 using BibliotecaIpaa.Models;
+using BibliotecaIpaa.Repositorios.DTOs;
 using Dapper;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -8,9 +9,24 @@ public class LivroRepository : BaseRepository
 {
     public LivroRepository(ConnectionFactory factory) : base(factory) { }
 
-    public async Task<IEnumerable<Livro>> GetAll()
-        => await QueryAsync<Livro>("SELECT * FROM Livro");
+    public async Task<IEnumerable<LivroListarDTO>> GetAll()
+    {
+        var conn = _connectionFactory.CreateConnection();
 
+        string sql = @"
+            SELECT 
+                L.Id,
+                L.Titulo,
+                L.AnoPublicacao,
+                C.Nome AS Categoria,
+                L.Quantidade
+            FROM Livro L
+            LEFT JOIN Categoria C ON L.IdCategoria = C.Id
+            ORDER BY L.Id DESC;
+        ";
+
+        return await conn.QueryAsync<LivroListarDTO>(sql);
+    }
     public async Task<IEnumerable<Livro>> GetCompleto()
     {
         using (var conn = _connectionFactory.CreateConnection())

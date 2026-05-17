@@ -19,7 +19,7 @@ namespace BibliotecaIpaa.Repositorios
 
         // LISTAR
         public Task<IEnumerable<Usuario>> GetAll()
-            => QueryAsync<Usuario>("SELECT * FROM Usuario");
+            => QueryAsync<Usuario>("SELECT * FROM Usuario;");
 
         // OBTER POR ID
         public Task<Usuario> GetById(int id)

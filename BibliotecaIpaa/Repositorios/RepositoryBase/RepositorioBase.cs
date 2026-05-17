@@ -1,4 +1,5 @@
 ﻿using BibliotecaIpaa.Controllers.ConnectionString;
+using BibliotecaIpaa.Repositorios.DTOs;
 using Dapper;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -11,6 +12,13 @@ public class BaseRepository
     {
         _connectionFactory = connectionFactory;
     }
+    //protected async Task<IEnumerable<T>> QueryAsync<T>(string sql, object param = null)
+    //{
+    //    using (var conn = _connectionFactory.CreateConnection())
+    //    {
+    //        return await conn.QueryAsync<T>(sql, param);
+    //    }
+    //}
     protected async Task<IEnumerable<T>> QueryAsync<T>(string sql, object param = null)
     {
         using (var conn = _connectionFactory.CreateConnection())
@@ -18,7 +26,6 @@ public class BaseRepository
             return await conn.QueryAsync<T>(sql, param);
         }
     }
-
     protected async Task<T> QueryFirstAsync<T>(string sql, object param = null)
     {
         using (var conn = _connectionFactory.CreateConnection())

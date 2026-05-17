@@ -8,28 +8,28 @@ public class EmprestimoRepository : BaseRepository
 {
     public EmprestimoRepository(ConnectionFactory factory) : base(factory) { }
 
-    public async Task<IEnumerable<Emprestimo>> GetCompleto()
-    {
-        using (var conn = _connectionFactory.CreateConnection())
-        {
-            string sql = @"
-            SELECT E.*, A.*, L.*
-            FROM Emprestimo E
-            JOIN Aluno A ON E.IdAluno = A.Id
-            JOIN Livro L ON E.IdLivro = L.Id";
+    //public async Task<IEnumerable<Emprestimo>> GetCompleto()
+    //{
+    //    using (var conn = _connectionFactory.CreateConnection())
+    //    {
+    //        string sql = @"
+    //        SELECT E.*, A.*, L.*
+    //        FROM Emprestimo E
+    //        JOIN Aluno A ON E.IdAluno = A.Id
+    //        JOIN Livro L ON E.IdLivro = L.Id";
 
-            return await conn.QueryAsync<Emprestimo, Aluno, Livro, Emprestimo>(
-                sql,
-                (emp, aluno, livro) =>
-                {
-                    emp.IdAlunoNavigation = aluno;
-                    emp.IdLivroNavigation = livro;
-                    return emp;
-                },
-                splitOn: "Id,Id"
-            );
-        }
-    }
+    //        return await conn.QueryAsync<Emprestimo, Aluno, Livro, Emprestimo>(
+    //            sql,
+    //            (emp, aluno, livro) =>
+    //            {
+    //                emp.IdAlunoNavigation = aluno;
+    //                emp.IdLivroNavigation = livro;
+    //                return emp;
+    //            },
+    //            splitOn: "Id,Id"
+    //        );
+    //    }
+    //}
     public async Task<IEnumerable<Emprestimo>> GetAll()
        => await QueryAsync<Emprestimo>("SELECT * FROM Emprestimo");
 
@@ -58,5 +58,4 @@ public class EmprestimoRepository : BaseRepository
 
     public async Task<bool> Delete(int id)
         => await ExecuteAsync("DELETE FROM Emprestimo WHERE Id=@Id", new { Id = id }) > 0;
-
 }

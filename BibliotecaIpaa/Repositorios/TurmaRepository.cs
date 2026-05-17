@@ -31,7 +31,18 @@ public class TurmaRepository : BaseRepository
         }
     }
     public async Task<IEnumerable<Turma>> GetAll1()
-   => await QueryAsync<Turma>("SELECT * FROM Turma");
+   => await QueryAsync<Turma>(
+       @"SELECT
+                T.Id,
+                T.Nome,
+                C.Nome[Classe],
+                P.Nome[Período]
+            FROM Turma T
+            INNER JOIN Classe C ON T.IdClasse = C.Id
+            INNER JOIN Periodo P ON T.IdPeriodo = P.Id
+            ORDER BY T.Id DESC;"
+
+            );
 
     public async Task<Turma> GetById(int id)
         => await QueryFirstAsync<Turma>("SELECT * FROM Turma WHERE Id = @Id", new { Id = id });

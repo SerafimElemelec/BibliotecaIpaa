@@ -16,6 +16,12 @@ namespace BibliotecaIpaa.Views.Datas
         private void FormListaAddCategoria_Load(object sender, EventArgs e)
         {
             CarregarCategorias();
+
+            //RenomearTitulos();
+        }
+        private void RenomearTitulos()
+        {
+            DGVCategorias.Columns["3"].Visible = false;
         }
         public async void CarregarCategorias()
         {
@@ -113,7 +119,7 @@ namespace BibliotecaIpaa.Views.Datas
             if (DGVCategorias.CurrentRow == null) return;
 
             _categoriaIdSelecionada =
-                Convert.ToInt32(DGVCategorias.CurrentRow.Cells[0].Value.ToString());
+                Convert.ToInt32(DGVCategorias.CurrentRow.Cells["Id"].Value.ToString());
 
             TextCategoria.Text =
                 DGVCategorias.CurrentRow.Cells["Nome"].Value.ToString();

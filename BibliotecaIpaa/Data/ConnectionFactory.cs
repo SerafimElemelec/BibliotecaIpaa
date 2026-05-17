@@ -9,6 +9,7 @@ namespace BibliotecaIpaa.Controllers.ConnectionString
 
         public ConnectionFactory()
         {
+            //  DESKTOP-VRTRUEC\\SQLEXPRESS
             _connectionString = "Data Source=DESKTOP-39OR05T\\ELOTEC;Initial Catalog=BibliotecaIpaaServer;Integrated Security=True;";
         }
 

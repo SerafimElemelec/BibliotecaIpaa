@@ -9,9 +9,9 @@ public class UsuarioService : BaseService
 {
     private readonly UsuarioRepository _repo;
 
-    public UsuarioService()
+    public UsuarioService(UsuarioRepository rep)
     {
-        _repo = new UsuarioRepository(new ConnectionFactory());
+        _repo = rep;
     }
 
     public Task<IEnumerable<Usuario>> Listar()

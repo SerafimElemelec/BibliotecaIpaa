@@ -17,9 +17,5 @@ namespace BibliotecaIpaa.Models
 
         public DateTime DataPrevista { get; set; }
         public string Estado { get; set; }
-
-        public virtual Aluno IdAlunoNavigation { get; set; }
-
-        public virtual Livro IdLivroNavigation { get; set; }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using BibliotecaIpaa.Models;
+using BibliotecaIpaa.Repositorios.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -7,13 +8,15 @@ public class AlunoService : BaseService
 {
     private readonly AlunoRepository _repo;
 
+    //AlunoListaDTO alunoListaDTO = new AlunoListaDTO();
+
     public AlunoService(AlunoRepository repo)
     {
         _repo = repo;
     }
 
-    public Task<IEnumerable<Aluno>> Listar()
-        => _repo.GetAll();
+    public async Task<IEnumerable<AlunoListaDTO>> Listar()
+     => await _repo.GetAll();
 
     public Task<Aluno> Obter(int id)
         => _repo.GetById(id);

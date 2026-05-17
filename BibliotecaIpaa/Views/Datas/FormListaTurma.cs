@@ -1,4 +1,5 @@
-﻿using BibliotecaIpaa.Views.AddDatas;
+﻿using BibliotecaIpaa.Controllers.ConnectionString;
+using BibliotecaIpaa.Views.AddDatas;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,11 +16,25 @@ namespace BibliotecaIpaa.Views.Datas
     {
         // Campo para armazenar o formulário aberto
         private FormDataTurma formTurma;
+
+        private TurmaService _service;
         public FormListaTurma()
         {
             InitializeComponent();
-        }
 
+            _service = new TurmaService(new TurmaRepository(new ConnectionFactory()));
+            
+            CarregarTurma();
+        }
+        public async void CarregarTurma()
+        {
+            var dados = await _service.Listar();
+
+            DGV.DataSource = dados;
+
+            DGV.ClearSelection();
+            DGV.CurrentCell = null;
+        }
         private void BtnCadastrar_Click(object sender, EventArgs e)
         {
             if (formTurma == null || formTurma.IsDisposed)
@@ -56,7 +71,7 @@ namespace BibliotecaIpaa.Views.Datas
 
         private void FormTurma_FormClosed(object sender, FormClosedEventArgs e)
         {
-            //throw new NotImplementedException();
+            CarregarTurma();
         }
 
         private void BtnAtualizar_Click(object sender, EventArgs e)
@@ -103,12 +118,9 @@ namespace BibliotecaIpaa.Views.Datas
                 else {
                     MessageBox.Show("Selecione a Turma que pretende atualizar e tente novamente!", "Falha ao atualizar", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
                 }
-
-
                 formTurma.FormClosed += (s, args) => { formTurma = null; };
                 formTurma.FormClosed += FormTurma_FormClosed;
             }
-
         }
     }
 }

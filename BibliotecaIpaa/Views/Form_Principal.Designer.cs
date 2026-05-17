@@ -28,11 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form_Principal));
             this.panel_menu_principal = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
             this.iconButton12 = new FontAwesome.Sharp.IconButton();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.BtnUsuarios = new FontAwesome.Sharp.IconButton();
             this.iconButton11 = new FontAwesome.Sharp.IconButton();
             this.iconButton10 = new FontAwesome.Sharp.IconButton();
             this.panel_detalhes_relatorios = new System.Windows.Forms.Panel();
@@ -63,7 +63,6 @@
             this.labelRole = new System.Windows.Forms.Label();
             this.guna2CirclePictureBox1 = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             this.panel_centro = new System.Windows.Forms.Panel();
-            this.BtnUsuarios = new FontAwesome.Sharp.IconButton();
             this.panel_menu_principal.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -131,6 +130,7 @@
             this.iconButton12.Text = "           Terminar sessão";
             this.iconButton12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.iconButton12.UseVisualStyleBackColor = false;
+            this.iconButton12.Click += new System.EventHandler(this.iconButton12_Click);
             // 
             // panel3
             // 
@@ -142,6 +142,29 @@
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(218, 128);
             this.panel3.TabIndex = 19;
+            // 
+            // BtnUsuarios
+            // 
+            this.BtnUsuarios.BackColor = System.Drawing.Color.Transparent;
+            this.BtnUsuarios.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BtnUsuarios.FlatAppearance.BorderSize = 0;
+            this.BtnUsuarios.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
+            this.BtnUsuarios.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
+            this.BtnUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BtnUsuarios.ForeColor = System.Drawing.Color.White;
+            this.BtnUsuarios.IconChar = FontAwesome.Sharp.IconChar.UserAlt;
+            this.BtnUsuarios.IconColor = System.Drawing.Color.DarkCyan;
+            this.BtnUsuarios.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.BtnUsuarios.IconSize = 35;
+            this.BtnUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.BtnUsuarios.Location = new System.Drawing.Point(3, 45);
+            this.BtnUsuarios.Name = "BtnUsuarios";
+            this.BtnUsuarios.Size = new System.Drawing.Size(237, 36);
+            this.BtnUsuarios.TabIndex = 18;
+            this.BtnUsuarios.Text = "                 Usuários";
+            this.BtnUsuarios.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.BtnUsuarios.UseVisualStyleBackColor = false;
+            this.BtnUsuarios.Click += new System.EventHandler(this.BtnUsuarios_Click);
             // 
             // iconButton11
             // 
@@ -169,6 +192,7 @@
             // 
             this.iconButton10.BackColor = System.Drawing.Color.Transparent;
             this.iconButton10.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.iconButton10.Enabled = false;
             this.iconButton10.FlatAppearance.BorderSize = 0;
             this.iconButton10.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.iconButton10.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -258,6 +282,7 @@
             // 
             this.btn_relatorio.BackColor = System.Drawing.Color.Transparent;
             this.btn_relatorio.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_relatorio.Enabled = false;
             this.btn_relatorio.FlatAppearance.BorderSize = 0;
             this.btn_relatorio.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.btn_relatorio.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -346,6 +371,7 @@
             // 
             this.btn_devolucoes.BackColor = System.Drawing.Color.Transparent;
             this.btn_devolucoes.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_devolucoes.Enabled = false;
             this.btn_devolucoes.FlatAppearance.BorderSize = 0;
             this.btn_devolucoes.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.btn_devolucoes.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -381,6 +407,7 @@
             // 
             this.BtnEmprestimos.BackColor = System.Drawing.Color.Transparent;
             this.BtnEmprestimos.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BtnEmprestimos.Enabled = false;
             this.BtnEmprestimos.FlatAppearance.BorderSize = 0;
             this.BtnEmprestimos.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.BtnEmprestimos.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -429,6 +456,7 @@
             // 
             this.BtnLivrosAutores.BackColor = System.Drawing.Color.Transparent;
             this.BtnLivrosAutores.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BtnLivrosAutores.Enabled = false;
             this.BtnLivrosAutores.FlatAppearance.BorderSize = 0;
             this.BtnLivrosAutores.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.BtnLivrosAutores.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -453,6 +481,7 @@
             // 
             this.BtnAutores.BackColor = System.Drawing.Color.Transparent;
             this.BtnAutores.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BtnAutores.Enabled = false;
             this.BtnAutores.FlatAppearance.BorderSize = 0;
             this.BtnAutores.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.BtnAutores.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -544,6 +573,7 @@
             // 
             this.btn_produtos.BackColor = System.Drawing.Color.Transparent;
             this.btn_produtos.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_produtos.Enabled = false;
             this.btn_produtos.FlatAppearance.BorderSize = 0;
             this.btn_produtos.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.btn_produtos.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -566,6 +596,7 @@
             // 
             this.BtnPeriodos.BackColor = System.Drawing.Color.Transparent;
             this.BtnPeriodos.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BtnPeriodos.Enabled = false;
             this.BtnPeriodos.FlatAppearance.BorderSize = 0;
             this.BtnPeriodos.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.BtnPeriodos.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -610,6 +641,7 @@
             // 
             this.BtnTurmas.BackColor = System.Drawing.Color.Transparent;
             this.BtnTurmas.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BtnTurmas.Enabled = false;
             this.BtnTurmas.FlatAppearance.BorderSize = 0;
             this.BtnTurmas.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.BtnTurmas.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -664,7 +696,7 @@
             // 
             // guna2CirclePictureBox1
             // 
-            this.guna2CirclePictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("guna2CirclePictureBox1.Image")));
+            this.guna2CirclePictureBox1.Image = global::BibliotecaIpaa.Properties.Resources._1776977061068;
             this.guna2CirclePictureBox1.ImageRotate = 0F;
             this.guna2CirclePictureBox1.Location = new System.Drawing.Point(12, 12);
             this.guna2CirclePictureBox1.Name = "guna2CirclePictureBox1";
@@ -682,29 +714,6 @@
             this.panel_centro.Name = "panel_centro";
             this.panel_centro.Size = new System.Drawing.Size(908, 536);
             this.panel_centro.TabIndex = 2;
-            // 
-            // BtnUsuarios
-            // 
-            this.BtnUsuarios.BackColor = System.Drawing.Color.Transparent;
-            this.BtnUsuarios.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnUsuarios.FlatAppearance.BorderSize = 0;
-            this.BtnUsuarios.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.BtnUsuarios.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.BtnUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BtnUsuarios.ForeColor = System.Drawing.Color.White;
-            this.BtnUsuarios.IconChar = FontAwesome.Sharp.IconChar.UserAlt;
-            this.BtnUsuarios.IconColor = System.Drawing.Color.DarkCyan;
-            this.BtnUsuarios.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.BtnUsuarios.IconSize = 35;
-            this.BtnUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.BtnUsuarios.Location = new System.Drawing.Point(3, 45);
-            this.BtnUsuarios.Name = "BtnUsuarios";
-            this.BtnUsuarios.Size = new System.Drawing.Size(237, 36);
-            this.BtnUsuarios.TabIndex = 18;
-            this.BtnUsuarios.Text = "                 Usuários";
-            this.BtnUsuarios.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.BtnUsuarios.UseVisualStyleBackColor = false;
-            this.BtnUsuarios.Click += new System.EventHandler(this.BtnUsuarios_Click);
             // 
             // Form_Principal
             // 
