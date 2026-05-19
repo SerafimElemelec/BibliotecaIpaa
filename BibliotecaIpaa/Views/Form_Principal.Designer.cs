@@ -407,7 +407,6 @@
             // 
             this.BtnEmprestimos.BackColor = System.Drawing.Color.Transparent;
             this.BtnEmprestimos.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnEmprestimos.Enabled = false;
             this.BtnEmprestimos.FlatAppearance.BorderSize = 0;
             this.BtnEmprestimos.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.BtnEmprestimos.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -456,7 +455,6 @@
             // 
             this.BtnLivrosAutores.BackColor = System.Drawing.Color.Transparent;
             this.BtnLivrosAutores.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnLivrosAutores.Enabled = false;
             this.BtnLivrosAutores.FlatAppearance.BorderSize = 0;
             this.BtnLivrosAutores.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.BtnLivrosAutores.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -481,7 +479,6 @@
             // 
             this.BtnAutores.BackColor = System.Drawing.Color.Transparent;
             this.BtnAutores.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnAutores.Enabled = false;
             this.BtnAutores.FlatAppearance.BorderSize = 0;
             this.BtnAutores.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.BtnAutores.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -595,7 +592,6 @@
             // 
             this.BtnPeriodos.BackColor = System.Drawing.Color.Transparent;
             this.BtnPeriodos.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnPeriodos.Enabled = false;
             this.BtnPeriodos.FlatAppearance.BorderSize = 0;
             this.BtnPeriodos.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.BtnPeriodos.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));

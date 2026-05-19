@@ -263,6 +263,7 @@
             this.DGVClasses.ThemeStyle.RowsStyle.Height = 25;
             this.DGVClasses.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(16)))), ((int)(((byte)(20)))));
             this.DGVClasses.ThemeStyle.RowsStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
+            this.DGVClasses.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGVClasses_CellDoubleClick);
             // 
             // FormListaAddClasses
             // 

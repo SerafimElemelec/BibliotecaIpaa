@@ -50,10 +50,10 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.btn_cadastrar);
             this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.btn_eliminar);
             this.panel1.Controls.Add(this.btn_atualizar);
-            this.panel1.Controls.Add(this.btn_cadastrar);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
@@ -111,6 +111,7 @@
             this.btn_atualizar.TabIndex = 55;
             this.btn_atualizar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btn_atualizar.UseVisualStyleBackColor = false;
+            this.btn_atualizar.Visible = false;
             this.btn_atualizar.Click += new System.EventHandler(this.btn_atualizar_Click);
             // 
             // btn_cadastrar
@@ -124,7 +125,7 @@
             this.btn_cadastrar.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.btn_cadastrar.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btn_cadastrar.IconSize = 25;
-            this.btn_cadastrar.Location = new System.Drawing.Point(603, 4);
+            this.btn_cadastrar.Location = new System.Drawing.Point(660, 2);
             this.btn_cadastrar.Name = "btn_cadastrar";
             this.btn_cadastrar.Size = new System.Drawing.Size(51, 31);
             this.btn_cadastrar.TabIndex = 54;

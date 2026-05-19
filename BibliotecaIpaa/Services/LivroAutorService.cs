@@ -1,4 +1,5 @@
 ﻿using BibliotecaIpaa.Models;
+using BibliotecaIpaa.Repositorios.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -12,7 +13,7 @@ public class AutorLivroService : BaseService
         _repo = repo;
     }
 
-    public Task<IEnumerable<AutorLivro>> Listar()
+    public Task<IEnumerable<AutorLivroDTO>> Listar()
         => _repo.GetAll();
 
     // CRIAR RELAÇÃO

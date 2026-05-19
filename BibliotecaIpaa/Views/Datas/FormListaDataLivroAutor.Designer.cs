@@ -151,12 +151,14 @@
             this.TextSelecionarLivro.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.TextSelecionarLivro.BorderRadius = 2;
             this.TextSelecionarLivro.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.TextSelecionarLivro.DropDownHeight = 350;
             this.TextSelecionarLivro.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.TextSelecionarLivro.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(16)))), ((int)(((byte)(25)))));
             this.TextSelecionarLivro.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.TextSelecionarLivro.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.TextSelecionarLivro.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.TextSelecionarLivro.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
+            this.TextSelecionarLivro.IntegralHeight = false;
             this.TextSelecionarLivro.ItemHeight = 30;
             this.TextSelecionarLivro.Location = new System.Drawing.Point(16, 109);
             this.TextSelecionarLivro.Name = "TextSelecionarLivro";
@@ -171,12 +173,14 @@
             this.TextSelecionarAutor.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.TextSelecionarAutor.BorderRadius = 2;
             this.TextSelecionarAutor.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.TextSelecionarAutor.DropDownHeight = 350;
             this.TextSelecionarAutor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.TextSelecionarAutor.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(16)))), ((int)(((byte)(25)))));
             this.TextSelecionarAutor.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.TextSelecionarAutor.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.TextSelecionarAutor.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.TextSelecionarAutor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
+            this.TextSelecionarAutor.IntegralHeight = false;
             this.TextSelecionarAutor.ItemHeight = 30;
             this.TextSelecionarAutor.Location = new System.Drawing.Point(16, 36);
             this.TextSelecionarAutor.Name = "TextSelecionarAutor";
@@ -249,7 +253,6 @@
             this.DGV.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.DGV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
             this.DGV.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.DGV.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(16)))), ((int)(((byte)(25)))));
             dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;

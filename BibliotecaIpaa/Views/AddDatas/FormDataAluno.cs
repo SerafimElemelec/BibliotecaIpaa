@@ -97,8 +97,6 @@ namespace BibliotecaIpaa.Views.AddDatas
                 );
             }
         }
-
-       
         private void LimparCampos()
         {
             TextNome.Text = String.Empty;

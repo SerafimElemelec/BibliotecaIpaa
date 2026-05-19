@@ -31,7 +31,7 @@
             this.components = new System.ComponentModel.Container();
             this.panel1 = new System.Windows.Forms.Panel();
             this.BtnEncerrar = new FontAwesome.Sharp.IconButton();
-            this.label2 = new System.Windows.Forms.Label();
+            this.labelInfo = new System.Windows.Forms.Label();
             this.BtnCadastrar = new Guna.UI2.WinForms.Guna2Button();
             this.BtnAtualizar = new Guna.UI2.WinForms.Guna2Button();
             this.guna2Separator1 = new Guna.UI2.WinForms.Guna2Separator();
@@ -57,7 +57,7 @@
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(16)))), ((int)(((byte)(25)))));
             this.panel1.Controls.Add(this.BtnEncerrar);
-            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.labelInfo);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
@@ -81,16 +81,16 @@
             this.BtnEncerrar.UseVisualStyleBackColor = true;
             this.BtnEncerrar.Click += new System.EventHandler(this.BtnEncerrar_Click);
             // 
-            // label2
+            // labelInfo
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.DodgerBlue;
-            this.label2.Location = new System.Drawing.Point(12, 10);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(122, 19);
-            this.label2.TabIndex = 58;
-            this.label2.Text = "Adicionar livro";
+            this.labelInfo.AutoSize = true;
+            this.labelInfo.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelInfo.ForeColor = System.Drawing.Color.DodgerBlue;
+            this.labelInfo.Location = new System.Drawing.Point(12, 10);
+            this.labelInfo.Name = "labelInfo";
+            this.labelInfo.Size = new System.Drawing.Size(122, 19);
+            this.labelInfo.TabIndex = 58;
+            this.labelInfo.Text = "Adicionar livro";
             // 
             // BtnCadastrar
             // 
@@ -393,7 +393,6 @@
 
         private System.Windows.Forms.Panel panel1;
         private FontAwesome.Sharp.IconButton BtnEncerrar;
-        private System.Windows.Forms.Label label2;
         public Guna.UI2.WinForms.Guna2Button BtnCadastrar;
         public Guna.UI2.WinForms.Guna2Button BtnAtualizar;
         private Guna.UI2.WinForms.Guna2Separator guna2Separator1;
@@ -412,5 +411,6 @@
         private System.Windows.Forms.Label label6;
         public Guna.UI2.WinForms.Guna2TextBox TextQuantidade;
         private Guna.UI2.WinForms.Guna2BorderlessForm guna2BorderlessForm1;
+        public System.Windows.Forms.Label labelInfo;
     }
 }

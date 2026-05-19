@@ -1,4 +1,5 @@
 ﻿using BibliotecaIpaa.Models;
+using BibliotecaIpaa.Repositorios.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -16,7 +17,7 @@ public class EmprestimoService : BaseService
         _livroRepo = livroRepo;
     }
 
-    public Task<IEnumerable<Emprestimo>> Listar()
+    public Task<IEnumerable<EmprestimoDTO>> Listar()
         => _repo.GetAll();
 
     // CRIAR EMPRÉSTIMO

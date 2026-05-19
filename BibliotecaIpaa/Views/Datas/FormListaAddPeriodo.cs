@@ -31,6 +31,8 @@ namespace BibliotecaIpaa.Views.Datas
 
             DGVPeridos.DataSource = lista.ToList();
             DGVPeridos.ClearSelection();
+
+            DGVPeridos.Columns["Turmas"].Visible = false;
         }
         private async void btn_cadastrar_Click(object sender, EventArgs e)
         {
@@ -121,6 +123,9 @@ namespace BibliotecaIpaa.Views.Datas
             _peridoIdSelecionada = Convert.ToInt32(DGVPeridos.CurrentRow.Cells["Id"].Value.ToString());
 
             TextNomePeriodo.Text = DGVPeridos.CurrentRow.Cells["Nome"].Value.ToString();
+
+            btn_atualizar.Visible = true;
+            btn_cadastrar.Visible = false;
         }
     }
 }

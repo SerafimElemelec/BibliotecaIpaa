@@ -1,5 +1,6 @@
 ﻿using BibliotecaIpaa.Controllers.ConnectionString;
 using BibliotecaIpaa.Models;
+using BibliotecaIpaa.Repositorios.DTOs;
 using Dapper;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -8,30 +9,30 @@ public class EmprestimoRepository : BaseRepository
 {
     public EmprestimoRepository(ConnectionFactory factory) : base(factory) { }
 
-    //public async Task<IEnumerable<Emprestimo>> GetCompleto()
-    //{
-    //    using (var conn = _connectionFactory.CreateConnection())
-    //    {
-    //        string sql = @"
-    //        SELECT E.*, A.*, L.*
-    //        FROM Emprestimo E
-    //        JOIN Aluno A ON E.IdAluno = A.Id
-    //        JOIN Livro L ON E.IdLivro = L.Id";
+    //public async Task<IEnumerable<Emprestimo>> GetAll()
+    //   => await QueryAsync<Emprestimo>("SELECT * FROM Emprestimo");
+    public async Task<IEnumerable<EmprestimoDTO>> GetAll()
+    {
+        var conn = _connectionFactory.CreateConnection();
 
-    //        return await conn.QueryAsync<Emprestimo, Aluno, Livro, Emprestimo>(
-    //            sql,
-    //            (emp, aluno, livro) =>
-    //            {
-    //                emp.IdAlunoNavigation = aluno;
-    //                emp.IdLivroNavigation = livro;
-    //                return emp;
-    //            },
-    //            splitOn: "Id,Id"
-    //        );
-    //    }
-    //}
-    public async Task<IEnumerable<Emprestimo>> GetAll()
-       => await QueryAsync<Emprestimo>("SELECT * FROM Emprestimo");
+        string sql = @"SELECT 
+                 E.Id AS Id,
+                 A.Nome AS Nome,
+                 A.Sobrenome AS SobreNome,
+                 A.Id AS IdAluno,
+                 L.Titulo AS Livro,
+                 L.Id AS IdAluno,
+                 E.DataEmprestimo AS DataEmprestimo,
+                 E.DataDevolucao AS DataDevolucao,
+                 E.DataPrevista AS DataPrevista,
+                 E.Estado AS Estado
+            FROM Emprestimo E
+                JOIN Aluno A ON E.IdAluno = A.Id
+                JOIN Livro L ON E.IdLivro = L.Id
+            ORDER BY E.Id DESC;
+         ";
+        return await conn.QueryAsync<EmprestimoDTO>(sql);
+    }
 
     public async Task<Emprestimo> GetById(int id)
         => await QueryFirstAsync<Emprestimo>("SELECT * FROM Emprestimo WHERE Id = @Id", new { Id = id });
@@ -55,7 +56,6 @@ public class EmprestimoRepository : BaseRepository
           WHERE Id = @Id",
             e) > 0;
     }
-
     public async Task<bool> Delete(int id)
         => await ExecuteAsync("DELETE FROM Emprestimo WHERE Id=@Id", new { Id = id }) > 0;
 }

@@ -123,6 +123,10 @@ namespace BibliotecaIpaa.Views.Datas
 
             TextCategoria.Text =
                 DGVCategorias.CurrentRow.Cells["Nome"].Value.ToString();
+
+
+            btn_atualizar.Visible = true;
+            btn_cadastrar.Visible = false;
         }
     }
 }

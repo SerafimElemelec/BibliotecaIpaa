@@ -8,14 +8,19 @@ namespace BibliotecaIpaa.Views.Datas
 {
     public partial class FormListaDataLivroAutor : Form
     {
+        private int IdAutor { get; set; }
+        private int IdLivro { get; set; }
+
         public FormListaDataLivroAutor()
         {
             InitializeComponent();
         }
         private void FormListaDataLivroAutor_Load(object sender, EventArgs e)
         {
-            CarregarAutores();
-            CarregarLivros();
+            //CarregarAutores();
+            //CarregarLivros();
+
+            CarregarRelacoes();
         }
         private async void CarregarAutores()
         {
@@ -43,8 +48,6 @@ namespace BibliotecaIpaa.Views.Datas
         }
         private async void CarregarRelacoes()
         {
-            //var service = new LivroAutorService(new LivroAutorRepository(new ConnectionFactory()));
-
             var service = new AutorLivroService(
                 new LivroAutorRepository(new ConnectionFactory())
             );
@@ -53,6 +56,9 @@ namespace BibliotecaIpaa.Views.Datas
 
             DGV.DataSource = lista.ToList();
             DGV.ClearSelection();
+
+            DGV.Columns["IdAutor"].Visible = false;
+            DGV.Columns["IdLivro"].Visible = false;
         }
         private async void btn_cadastrar_Click(object sender, EventArgs e)
         {
@@ -90,8 +96,8 @@ namespace BibliotecaIpaa.Views.Datas
             {
                 if (DGV.CurrentRow == null) return;
 
-                int idLivro = Convert.ToInt32(DGV.CurrentRow.Cells["IdLivro"].Value);
-                int idAutor = Convert.ToInt32(DGV.CurrentRow.Cells["IdAutor"].Value);
+                 IdLivro = Convert.ToInt32(DGV.CurrentRow.Cells["IdLivro"].Value);
+                 IdAutor = Convert.ToInt32(DGV.CurrentRow.Cells["IdAutor"].Value);
 
                 var confirm = MessageBox.Show(
                     "Deseja eliminar esta relação?",
@@ -105,7 +111,7 @@ namespace BibliotecaIpaa.Views.Datas
                     var service = new AutorLivroService(
                                   new LivroAutorRepository(new ConnectionFactory()));
 
-                    await service.Remover(idLivro, idAutor);
+                    await service.Remover(IdLivro, IdAutor);
 
                     MessageBox.Show("Relação eliminada!");
 

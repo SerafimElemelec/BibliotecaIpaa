@@ -13,18 +13,17 @@ public class LivroRepository : BaseRepository
     {
         var conn = _connectionFactory.CreateConnection();
 
-        string sql = @"
-            SELECT 
-                L.Id,
-                L.Titulo,
-                L.AnoPublicacao,
-                C.Nome AS Categoria,
-                L.Quantidade
-            FROM Livro L
-            LEFT JOIN Categoria C ON L.IdCategoria = C.Id
-            ORDER BY L.Id DESC;
-        ";
-
+        string sql = @"SELECT 
+                    L.Id,
+                    L.Titulo,
+                    L.AnoPublicacao,
+                    C.Nome AS Categoria,
+                    C.Id AS IdCategoria,
+                    L.Quantidade
+                FROM Livro L
+                LEFT JOIN Categoria C ON L.IdCategoria = C.Id
+                ORDER BY L.Id DESC;
+         ";
         return await conn.QueryAsync<LivroListarDTO>(sql);
     }
     public async Task<IEnumerable<Livro>> GetCompleto()

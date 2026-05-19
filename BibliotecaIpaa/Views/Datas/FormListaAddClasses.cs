@@ -69,6 +69,7 @@ namespace BibliotecaIpaa.Views.Datas
                 await _service.Atualizar(classe);
 
                 MessageBox.Show("Classe atualizada com sucesso!");
+                TextClasse.Text = "";
 
                 CarregarClasses();
             }
@@ -109,7 +110,7 @@ namespace BibliotecaIpaa.Views.Datas
                     await _service.Remover(id);
 
                     MessageBox.Show("Classe eliminada com sucesso!");
-
+                    TextClasse.Text = "";
                     CarregarClasses();
                 }
             }
@@ -118,7 +119,7 @@ namespace BibliotecaIpaa.Views.Datas
                 MessageBox.Show(ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void DGVClasses_CellDoubleClick_1(object sender, DataGridViewCellEventArgs e)
+        private void DGVClasses_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
                 return;

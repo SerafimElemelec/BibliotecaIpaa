@@ -102,12 +102,12 @@ namespace BibliotecaIpaa.Views
 
         private void iconButton3_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Sem permissão", "Erro de acesso", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
+            //MessageBox.Show("Sem permissão", "Erro de acesso", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
 
-            //AbrirPainelConteudo(new FormListaDataLivroAutor());
-            //panel_detalhes_relatorios.Visible = false;
-            //panel_datalhes_devolucoes.Visible = false;
-            //panel_vendas_detalhes.Visible = false;
+            AbrirPainelConteudo(new FormListaAddAutor());
+            panel_detalhes_relatorios.Visible = false;
+            panel_datalhes_devolucoes.Visible = false;
+            panel_vendas_detalhes.Visible = false;
         }
 
 

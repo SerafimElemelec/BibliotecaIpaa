@@ -128,6 +128,8 @@
     <Compile Include="Repositorios\CategoriaRepository.cs" />
     <Compile Include="Repositorios\ClasseRepository.cs" />
     <Compile Include="Repositorios\DTOs\AlunoListarDTO.cs" />
+    <Compile Include="Repositorios\DTOs\AutorLivroDTO.cs" />
+    <Compile Include="Repositorios\DTOs\EmprestimoDTO.cs" />
     <Compile Include="Repositorios\DTOs\LivroListarDTO.cs" />
     <Compile Include="Repositorios\DTOs\TurmaListaDTO.cs" />
     <Compile Include="Repositorios\EmprestimoRepository.cs" />

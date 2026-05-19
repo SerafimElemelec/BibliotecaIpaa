@@ -8,7 +8,9 @@ namespace BibliotecaIpaa.Views.AddDatas
 {
     public partial class FormDataLivro : Form
     {
-        private int _livroIdSelecionado;
+        //private int _livroIdSelecionado;
+        public int IdCategoriaSelecionada { get; set; }
+        public int LivroId { get; set; }
         public FormDataLivro()
         {
             InitializeComponent();
@@ -28,7 +30,11 @@ namespace BibliotecaIpaa.Views.AddDatas
             TextCategoria.DisplayMember = "Nome";
             TextCategoria.ValueMember = "Id";
 
-            TextCategoria.SelectedIndex = -1;
+            // 
+            if (IdCategoriaSelecionada > 0)
+            {
+                TextCategoria.SelectedValue = IdCategoriaSelecionada;
+            }
         }
         private void BtnEncerrar_Click(object sender, EventArgs e)
         {
@@ -60,14 +66,13 @@ namespace BibliotecaIpaa.Views.AddDatas
                 MessageBox.Show(ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-
         private async void BtnAtualizar_Click(object sender, EventArgs e)
         {
             try
             {
                 var livro = new Livro
                 {
-                    Id = _livroIdSelecionado,
+                    Id = LivroId,
                     Titulo = TextTitulo.Text,
                     AnoPublicacao = Convert.ToInt32(TextAnoPublicacao.Text),
                     IdCategoria = Convert.ToInt32(TextCategoria.SelectedValue),
@@ -79,6 +84,7 @@ namespace BibliotecaIpaa.Views.AddDatas
                 await service.Atualizar(livro);
 
                 MessageBox.Show("Livro atualizado com sucesso!");
+                this.Close();
 
                 LimparCampos();
             }

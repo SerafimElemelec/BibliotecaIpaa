@@ -43,6 +43,7 @@ namespace BibliotecaIpaa.Views.Datas
                 MessageBox.Show("Autor criado com sucesso!");
 
                 TextAutor.Clear();
+
                 CarregarAutores();
             }
             catch (Exception ex)
@@ -114,10 +115,14 @@ namespace BibliotecaIpaa.Views.Datas
             if (DGV.CurrentRow == null) return;
 
             _autorIdSelecionada =
-               Convert.ToInt32(DGVCategorias.CurrentRow.Cells[0].Value.ToString());
+                Convert.ToInt32(DGV.CurrentRow.Cells["Id"].Value.ToString());
 
             TextAutor.Text =
                 DGV.CurrentRow.Cells["Nome"].Value.ToString();
+
+
+            btn_atualizar.Visible = true;
+            btn_cadastrar.Visible = false;
         }
     }
 }
