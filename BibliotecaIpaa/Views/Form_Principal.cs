@@ -14,8 +14,8 @@ namespace BibliotecaIpaa.Views
         {
             InitializeComponent();
 
-            panel_detalhes_relatorios.Visible = false;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
             panel_vendas_detalhes.Visible = false;
 
             //_usuario = usuario;
@@ -68,35 +68,35 @@ namespace BibliotecaIpaa.Views
             //MessageBox.Show("Sem permissão", "Erro de acesso", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
 
             AbrirPainelConteudo(new FormListaAddCategoria());
-            panel_detalhes_relatorios.Visible = false;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
             panel_vendas_detalhes.Visible = false;
         }
 
         private void iconButton5_Click(object sender, EventArgs e)
         {
             panel_vendas_detalhes.Visible = !panel_vendas_detalhes.Visible;
-            panel_detalhes_relatorios.Visible = false;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
         }
         private void btn_devolucoes_Click(object sender, EventArgs e)
         {
-            panel_datalhes_devolucoes.Visible = !panel_datalhes_devolucoes.Visible;
+            //panel_datalhes_devolucoes.Visible = !panel_datalhes_devolucoes.Visible;
             panel_vendas_detalhes.Visible = false;
-            panel_detalhes_relatorios.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
         }
         private void btn_relatorio_Click(object sender, EventArgs e)
         {
-            panel_detalhes_relatorios.Visible = !panel_detalhes_relatorios.Visible;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = !panel_detalhes_relatorios.Visible;
+            //panel_datalhes_devolucoes.Visible = false;
             panel_vendas_detalhes.Visible = false;
         }
 
         private void btn_vendas_Click(object sender, EventArgs e)
         {
             AbrirPainelConteudo(new FormListaLivro());
-            panel_detalhes_relatorios.Visible = false;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
             panel_vendas_detalhes.Visible = false;
         }
 
@@ -105,8 +105,8 @@ namespace BibliotecaIpaa.Views
             //MessageBox.Show("Sem permissão", "Erro de acesso", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
 
             AbrirPainelConteudo(new FormListaAddAutor());
-            panel_detalhes_relatorios.Visible = false;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
             panel_vendas_detalhes.Visible = false;
         }
 
@@ -119,8 +119,8 @@ namespace BibliotecaIpaa.Views
         private void BtnTurmas_Click_1(object sender, EventArgs e)
         {
             AbrirPainelConteudo(new FormListaTurma());
-            panel_detalhes_relatorios.Visible = false;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
             panel_vendas_detalhes.Visible = false;
             //MessageBox.Show("Sem permissão", "Erro de acesso", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
         }
@@ -128,16 +128,16 @@ namespace BibliotecaIpaa.Views
         private void BtnAluno_Click(object sender, EventArgs e)
         {
             AbrirPainelConteudo(new FormListaAluno());
-            panel_detalhes_relatorios.Visible = false;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
             panel_vendas_detalhes.Visible = false;
         }
 
         private void btn_produtos_Click(object sender, EventArgs e)
         {
             AbrirPainelConteudo(new FormListaAddClasses());
-            panel_detalhes_relatorios.Visible = false;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
             panel_vendas_detalhes.Visible = false;
 
         }
@@ -145,24 +145,24 @@ namespace BibliotecaIpaa.Views
         private void BtnPeriodos_Click(object sender, EventArgs e)
         {
             AbrirPainelConteudo(new FormListaAddPeriodo());
-            panel_detalhes_relatorios.Visible = false;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
             panel_vendas_detalhes.Visible = false;
         }
 
         private void BtnLivrosAutores_Click(object sender, EventArgs e)
         {
             AbrirPainelConteudo(new FormListaDataLivroAutor());
-            panel_detalhes_relatorios.Visible = false;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
             panel_vendas_detalhes.Visible = false;
         }
 
         private void BtnEmprestimos_Click(object sender, EventArgs e)
         {
             AbrirPainelConteudo(new FormListaEmprestimo());
-            panel_detalhes_relatorios.Visible = false;
-            panel_datalhes_devolucoes.Visible = false;
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
             panel_vendas_detalhes.Visible = false;
            
         }
@@ -180,6 +180,14 @@ namespace BibliotecaIpaa.Views
                 login.Show();
                 this.Hide();
             }
+        }
+
+        private void iconButton10_Click(object sender, EventArgs e)
+        {
+            AbrirPainelConteudo(new FormPainelAdministrativo());
+            //panel_detalhes_relatorios.Visible = false;
+            //panel_datalhes_devolucoes.Visible = false;
+            panel_vendas_detalhes.Visible = false;
         }
     }
 }

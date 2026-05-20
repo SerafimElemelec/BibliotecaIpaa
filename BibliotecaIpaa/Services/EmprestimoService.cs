@@ -3,6 +3,7 @@ using BibliotecaIpaa.Repositorios.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using System.Windows;
 
 public class EmprestimoService : BaseService
 {
@@ -55,33 +56,29 @@ public class EmprestimoService : BaseService
         if (e == null)
             throw new Exception("Dados inválidos.");
 
-        ValidarId(e.Id);
-        ValidarId(e.IdLivro);
+        if (e.Id <= 0)
+            throw new Exception("Id do empréstimo inválido.");
 
         return await ExecutarComTratamento(async () =>
         {
             var livro = await _livroRepo.GetById(e.IdLivro);
 
+            //MessageBox.Show($"IdLivro recebido: {e.IdLivro}");
+
             if (livro == null)
                 throw new Exception("Livro não encontrado.");
 
-            // Atualiza devolução
             e.DataDevolucao = DateTime.Now;
+            e.Estado = "Devolvido";
 
-            // Atualiza stock
             livro.Quantidade += 1;
             await _livroRepo.Update(livro);
 
-            var sucesso = await _repo.Update(e);
-
-            if (!sucesso)
-                throw new Exception("Não foi possível registar a devolução.");
-
-            return true;
+            return await _repo.Update(e);
         });
     }
 
-        // REMOVER
+    // REMOVER
     public async Task<bool> Remover(int id)
     {
         ValidarId(id);

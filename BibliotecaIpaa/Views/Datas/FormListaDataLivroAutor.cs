@@ -17,8 +17,8 @@ namespace BibliotecaIpaa.Views.Datas
         }
         private void FormListaDataLivroAutor_Load(object sender, EventArgs e)
         {
-            //CarregarAutores();
-            //CarregarLivros();
+            CarregarAutores();
+            CarregarLivros();
 
             CarregarRelacoes();
         }
@@ -73,10 +73,12 @@ namespace BibliotecaIpaa.Views.Datas
                 var service = new AutorLivroService(
                               new LivroAutorRepository(new ConnectionFactory()));
 
-
                 await service.Criar(relacao);
 
                 MessageBox.Show("Relação criada com sucesso!");
+
+                TextSelecionarAutor.Text = "";
+                TextSelecionarLivro.Text = "";
 
                 CarregarRelacoes();
             }
@@ -126,13 +128,13 @@ namespace BibliotecaIpaa.Views.Datas
 
         private void DGV_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (DGV.CurrentRow == null) return;
+            //if (DGV.CurrentRow == null) return;
 
-            TextSelecionarLivro.SelectedValue =
-                Convert.ToInt32(DGV.CurrentRow.Cells["IdLivro"].Value);
+            //TextSelecionarLivro.SelectedValue =
+            //    Convert.ToInt32(DGV.CurrentRow.Cells["IdLivro"].Value);
 
-            TextSelecionarAutor.SelectedValue =
-                Convert.ToInt32(DGV.CurrentRow.Cells["IdAutor"].Value);
+            //TextSelecionarAutor.SelectedValue =
+            //    Convert.ToInt32(DGV.CurrentRow.Cells["IdAutor"].Value);
         }
     }
 }

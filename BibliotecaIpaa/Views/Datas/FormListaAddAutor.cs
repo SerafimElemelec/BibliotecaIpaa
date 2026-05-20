@@ -71,6 +71,10 @@ namespace BibliotecaIpaa.Views.Datas
                 MessageBox.Show("Autor atualizado!");
 
                 TextAutor.Clear();
+
+                btn_atualizar.Visible = false;
+                btn_cadastrar.Visible = true;
+
                 CarregarAutores();
             }
             catch (Exception ex)

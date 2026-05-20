@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BibliotecaIpaa.Repositorios.DTOs
 {
@@ -11,6 +7,7 @@ namespace BibliotecaIpaa.Repositorios.DTOs
         public int Id { get; set; }
         public int IdAluno { get; set; }
         public string Nome { get; set; }
+        public string Sobrenome { get; set; }
         public int IdLivro { get; set; }
         public string Titulo { get; set; }
         public DateTime? DataEmprestimo { get; set; }

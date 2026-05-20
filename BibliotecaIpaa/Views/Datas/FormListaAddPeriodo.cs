@@ -1,13 +1,7 @@
 ﻿using BibliotecaIpaa.Controllers.ConnectionString;
 using BibliotecaIpaa.Models;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace BibliotecaIpaa.Views.Datas
@@ -89,7 +83,7 @@ namespace BibliotecaIpaa.Views.Datas
         {
             try
             {
-                if (DGVPeridos  .CurrentRow == null) return;
+                if (DGVPeridos.CurrentRow == null) return;
 
                 int id = Convert.ToInt32(DGVPeridos.CurrentRow.Cells["Id"].Value);
 

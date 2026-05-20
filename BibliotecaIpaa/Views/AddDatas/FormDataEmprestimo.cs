@@ -8,8 +8,7 @@ namespace BibliotecaIpaa.Views.AddDatas
 {
     public partial class FormDataEmprestimo : Form
     {
-        private int _emprestimoIdSelecionado;
-        private Emprestimo _emprestimo;
+
         public FormDataEmprestimo()
         {
             InitializeComponent();
@@ -19,21 +18,6 @@ namespace BibliotecaIpaa.Views.AddDatas
             CarregarAlunos();
             CarregarLivros();
         }
-        public FormDataEmprestimo(Emprestimo emprestimo)
-        {
-            InitializeComponent();
-            _emprestimo = emprestimo;
-
-            CarregarDados();
-        }
-        private void CarregarDados()
-        {
-            if (_emprestimo == null) return;
-
-            TextSelecionarAluno.SelectedValue = _emprestimo.IdAluno;
-            TextSelecionarLivro.SelectedValue = _emprestimo.IdLivro;
-        }
-
         private async void CarregarLivros()
         {
             var service = new LivroService(new LivroRepository(new ConnectionFactory()));
@@ -56,13 +40,13 @@ namespace BibliotecaIpaa.Views.AddDatas
             TextSelecionarAluno.DataSource = alunos.ToList();
             TextSelecionarAluno.DisplayMember = "NomeCompleto";
             TextSelecionarAluno.ValueMember = "Id";
-            TextSelecionarAluno.SelectedIndex = -1;
+
+            TextSelecionarAluno.Text = "";
         }
         private void BtnEncerrar_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
         private async void BtnCadastrar_Click(object sender, EventArgs e)
         {
             try
@@ -76,8 +60,8 @@ namespace BibliotecaIpaa.Views.AddDatas
                 {
                     IdAluno = Convert.ToInt32(TextSelecionarAluno.SelectedValue),
                     IdLivro = Convert.ToInt32(TextSelecionarLivro.SelectedValue),
-                    DataPrevista = DateTime.Now.AddDays(7),
-                    Estado = "Ativo"
+                    DataPrevista = TextDataPrevista.Value,
+                    Estado = "Emprestado"
                 };
 
                 await service.Criar(novo);
@@ -93,39 +77,10 @@ namespace BibliotecaIpaa.Views.AddDatas
         }
         // =========================  // DEVOLVER LIVRO // =========================
 
-        private async void BtnAtualizar_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (_emprestimo == null)
-                {
-                    MessageBox.Show("Selecione um empréstimo para devolver.");
-                    return;
-                }
-                var service = new EmprestimoService(
-                    new EmprestimoRepository(new ConnectionFactory()),
-                    new LivroRepository(new ConnectionFactory())
-                );
-
-                _emprestimo.IdAluno = Convert.ToInt32(TextSelecionarAluno.SelectedValue);
-                _emprestimo.IdLivro = Convert.ToInt32(TextSelecionarLivro.SelectedValue);
-
-                await service.Devolver(_emprestimo);
-
-                MessageBox.Show("Livro devolvido com sucesso!");
-                this.Close();
-                LimparCampos();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
-        }
         private void LimparCampos()
         {
             TextSelecionarAluno.SelectedIndex = -1;
             TextSelecionarLivro.SelectedIndex = -1;
-            TextEstado.SelectedIndex = -1;
             TextDataPrevista.Value = DateTime.Now;
         }
     }

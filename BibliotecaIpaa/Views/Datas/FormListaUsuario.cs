@@ -17,15 +17,12 @@ namespace BibliotecaIpaa.Views.AddDatas
         {
             InitializeComponent();
             _service = new UsuarioService(new UsuarioRepository(new ConnectionFactory()));
-
         }
         private void FormListaUsuario_Load(object sender, EventArgs e)
         {
-            CarregarAluno();
-
-           
+            CarregarUsuario();
         }
-        public async void CarregarAluno()
+        public async void CarregarUsuario()
         {
             var dados = await _service.Listar();
 
@@ -33,6 +30,8 @@ namespace BibliotecaIpaa.Views.AddDatas
 
             DGV.ClearSelection();
             DGV.CurrentCell = null;
+
+            DGV.Columns["Password"].Visible = false;
         }
         private void BtnCadastrar_Click(object sender, EventArgs e)
         {
@@ -68,7 +67,7 @@ namespace BibliotecaIpaa.Views.AddDatas
         }
         private void formUsuario_FormClosed(object sender, FormClosedEventArgs e)
         {
-            CarregarAluno();
+            CarregarUsuario();
         }
 
         private void BtnAtualizar_Click(object sender, EventArgs e)
@@ -102,7 +101,7 @@ namespace BibliotecaIpaa.Views.AddDatas
 
                 if (DGV.SelectedRows.Count > 0)
                 {
-                    formUsuario.labelId.Text = DGV.CurrentRow.Cells[0].Value.ToString();
+                    formUsuario._usuarioIdSelecionado = Convert.ToInt32(DGV.CurrentRow.Cells[0].Value);
                     formUsuario.TextNome.Text = DGV.CurrentRow.Cells[1].Value.ToString();
                     formUsuario.TextNomeUsuario.Text = DGV.CurrentRow.Cells[2].Value.ToString();
                     formUsuario.TextPassword.Text = DGV.CurrentRow.Cells[3].Value.ToString();
@@ -123,11 +122,35 @@ namespace BibliotecaIpaa.Views.AddDatas
             }
         }
 
-        private void BtnEliminar_Click(object sender, EventArgs e)
+        private async void BtnEliminar_Click(object sender, EventArgs e)
         {
+            try
+            {
+                if (DGV.CurrentRow == null) return;
 
+                int id = Convert.ToInt32(DGV.CurrentRow.Cells["Id"].Value);
+
+                var confirm = MessageBox.Show(
+                    "Deseja eliminar este usuário?",
+                    "Confirmação",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (confirm == DialogResult.Yes)
+                {
+                    var service = new UsuarioService(new UsuarioRepository(new ConnectionFactory()));
+
+                    await service.Remover(id);
+
+                    MessageBox.Show("Usuário eliminado!");
+
+                    CarregarUsuario();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
-
-      
     }
 }

@@ -121,7 +121,6 @@
             this.BtnEliminar.TabIndex = 59;
             this.BtnEliminar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.BtnEliminar.UseVisualStyleBackColor = false;
-            this.BtnEliminar.Visible = false;
             this.BtnEliminar.Click += new System.EventHandler(this.BtnEliminar_Click);
             // 
             // BtnAtualizar
@@ -143,7 +142,6 @@
             this.BtnAtualizar.TabIndex = 58;
             this.BtnAtualizar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.BtnAtualizar.UseVisualStyleBackColor = false;
-            this.BtnAtualizar.Visible = false;
             this.BtnAtualizar.Click += new System.EventHandler(this.BtnAtualizar_Click);
             // 
             // BtnCadastrar

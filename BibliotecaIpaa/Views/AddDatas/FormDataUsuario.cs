@@ -8,7 +8,7 @@ namespace BibliotecaIpaa.Views.AddDatas
 {
     public partial class FormDataUsuario : Form
     {
-        private int _usuarioIdSelecionado;
+        public int _usuarioIdSelecionado;
         public FormDataUsuario()
         {
             InitializeComponent();
@@ -17,7 +17,6 @@ namespace BibliotecaIpaa.Views.AddDatas
         {
             TextPerfilUsuario.Items.Add("Admin");
             TextPerfilUsuario.Items.Add("Bibliotecario");
-            TextPerfilUsuario.Items.Add("Funcionario");
         }
         private void BtnEncerrar_Click(object sender, EventArgs e)
         {
@@ -68,7 +67,7 @@ namespace BibliotecaIpaa.Views.AddDatas
                 await service.Atualizar(usuario);
 
                 MessageBox.Show("Usuário atualizado!");
-
+                this.Close();
                 LimparCampos();
             }
             catch (Exception ex)

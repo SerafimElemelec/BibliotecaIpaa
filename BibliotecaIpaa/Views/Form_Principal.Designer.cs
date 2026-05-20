@@ -35,16 +35,6 @@
             this.BtnUsuarios = new FontAwesome.Sharp.IconButton();
             this.iconButton11 = new FontAwesome.Sharp.IconButton();
             this.iconButton10 = new FontAwesome.Sharp.IconButton();
-            this.panel_detalhes_relatorios = new System.Windows.Forms.Panel();
-            this.iconButton9 = new FontAwesome.Sharp.IconButton();
-            this.btn_relatorios_vendas = new FontAwesome.Sharp.IconButton();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.btn_relatorio = new FontAwesome.Sharp.IconButton();
-            this.panel_datalhes_devolucoes = new System.Windows.Forms.Panel();
-            this.iconButton8 = new FontAwesome.Sharp.IconButton();
-            this.iconButton7 = new FontAwesome.Sharp.IconButton();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.btn_devolucoes = new FontAwesome.Sharp.IconButton();
             this.panel_vendas_detalhes = new System.Windows.Forms.Panel();
             this.BtnEmprestimos = new FontAwesome.Sharp.IconButton();
             this.BtnLivros = new FontAwesome.Sharp.IconButton();
@@ -66,10 +56,6 @@
             this.panel_menu_principal.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
-            this.panel_detalhes_relatorios.SuspendLayout();
-            this.panel2.SuspendLayout();
-            this.panel_datalhes_devolucoes.SuspendLayout();
-            this.panel1.SuspendLayout();
             this.panel_vendas_detalhes.SuspendLayout();
             this.panel_vendas_principal.SuspendLayout();
             this.panel_estatico.SuspendLayout();
@@ -82,10 +68,6 @@
             this.panel_menu_principal.AutoScroll = true;
             this.panel_menu_principal.Controls.Add(this.panel4);
             this.panel_menu_principal.Controls.Add(this.panel3);
-            this.panel_menu_principal.Controls.Add(this.panel_detalhes_relatorios);
-            this.panel_menu_principal.Controls.Add(this.panel2);
-            this.panel_menu_principal.Controls.Add(this.panel_datalhes_devolucoes);
-            this.panel_menu_principal.Controls.Add(this.panel1);
             this.panel_menu_principal.Controls.Add(this.panel_vendas_detalhes);
             this.panel_menu_principal.Controls.Add(this.panel_vendas_principal);
             this.panel_menu_principal.Controls.Add(this.panel_estatico);
@@ -101,7 +83,7 @@
             // 
             this.panel4.Controls.Add(this.iconButton12);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel4.Location = new System.Drawing.Point(0, 925);
+            this.panel4.Location = new System.Drawing.Point(0, 661);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(218, 60);
             this.panel4.TabIndex = 17;
@@ -138,7 +120,7 @@
             this.panel3.Controls.Add(this.iconButton11);
             this.panel3.Controls.Add(this.iconButton10);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel3.Location = new System.Drawing.Point(0, 797);
+            this.panel3.Location = new System.Drawing.Point(0, 533);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(218, 128);
             this.panel3.TabIndex = 19;
@@ -192,7 +174,6 @@
             // 
             this.iconButton10.BackColor = System.Drawing.Color.Transparent;
             this.iconButton10.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.iconButton10.Enabled = false;
             this.iconButton10.FlatAppearance.BorderSize = 0;
             this.iconButton10.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
             this.iconButton10.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
@@ -210,185 +191,7 @@
             this.iconButton10.Text = "                 Painel admin";
             this.iconButton10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.iconButton10.UseVisualStyleBackColor = false;
-            // 
-            // panel_detalhes_relatorios
-            // 
-            this.panel_detalhes_relatorios.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(16)))), ((int)(((byte)(21)))));
-            this.panel_detalhes_relatorios.Controls.Add(this.iconButton9);
-            this.panel_detalhes_relatorios.Controls.Add(this.btn_relatorios_vendas);
-            this.panel_detalhes_relatorios.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel_detalhes_relatorios.Location = new System.Drawing.Point(0, 706);
-            this.panel_detalhes_relatorios.Name = "panel_detalhes_relatorios";
-            this.panel_detalhes_relatorios.Size = new System.Drawing.Size(218, 91);
-            this.panel_detalhes_relatorios.TabIndex = 18;
-            // 
-            // iconButton9
-            // 
-            this.iconButton9.BackColor = System.Drawing.Color.Transparent;
-            this.iconButton9.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.iconButton9.FlatAppearance.BorderSize = 0;
-            this.iconButton9.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.iconButton9.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.iconButton9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.iconButton9.Font = new System.Drawing.Font("Century Gothic", 10F);
-            this.iconButton9.ForeColor = System.Drawing.Color.White;
-            this.iconButton9.IconChar = FontAwesome.Sharp.IconChar.ChartSimple;
-            this.iconButton9.IconColor = System.Drawing.SystemColors.Highlight;
-            this.iconButton9.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.iconButton9.IconSize = 27;
-            this.iconButton9.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.iconButton9.Location = new System.Drawing.Point(3, 42);
-            this.iconButton9.Name = "iconButton9";
-            this.iconButton9.Size = new System.Drawing.Size(232, 36);
-            this.iconButton9.TabIndex = 15;
-            this.iconButton9.Text = "                Produtos";
-            this.iconButton9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.iconButton9.UseVisualStyleBackColor = false;
-            // 
-            // btn_relatorios_vendas
-            // 
-            this.btn_relatorios_vendas.BackColor = System.Drawing.Color.Transparent;
-            this.btn_relatorios_vendas.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btn_relatorios_vendas.FlatAppearance.BorderSize = 0;
-            this.btn_relatorios_vendas.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.btn_relatorios_vendas.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.btn_relatorios_vendas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_relatorios_vendas.Font = new System.Drawing.Font("Century Gothic", 10F);
-            this.btn_relatorios_vendas.ForeColor = System.Drawing.Color.White;
-            this.btn_relatorios_vendas.IconChar = FontAwesome.Sharp.IconChar.ChartLine;
-            this.btn_relatorios_vendas.IconColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.btn_relatorios_vendas.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btn_relatorios_vendas.IconSize = 27;
-            this.btn_relatorios_vendas.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_relatorios_vendas.Location = new System.Drawing.Point(3, 0);
-            this.btn_relatorios_vendas.Name = "btn_relatorios_vendas";
-            this.btn_relatorios_vendas.Size = new System.Drawing.Size(232, 36);
-            this.btn_relatorios_vendas.TabIndex = 14;
-            this.btn_relatorios_vendas.Text = "                Vendas";
-            this.btn_relatorios_vendas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_relatorios_vendas.UseVisualStyleBackColor = false;
-            this.btn_relatorios_vendas.Click += new System.EventHandler(this.btn_relatorios_vendas_Click);
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.btn_relatorio);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel2.Location = new System.Drawing.Point(0, 667);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(218, 39);
-            this.panel2.TabIndex = 17;
-            // 
-            // btn_relatorio
-            // 
-            this.btn_relatorio.BackColor = System.Drawing.Color.Transparent;
-            this.btn_relatorio.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btn_relatorio.Enabled = false;
-            this.btn_relatorio.FlatAppearance.BorderSize = 0;
-            this.btn_relatorio.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.btn_relatorio.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.btn_relatorio.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_relatorio.ForeColor = System.Drawing.Color.White;
-            this.btn_relatorio.IconChar = FontAwesome.Sharp.IconChar.ChartColumn;
-            this.btn_relatorio.IconColor = System.Drawing.SystemColors.MenuHighlight;
-            this.btn_relatorio.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btn_relatorio.IconSize = 35;
-            this.btn_relatorio.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_relatorio.Location = new System.Drawing.Point(0, 0);
-            this.btn_relatorio.Name = "btn_relatorio";
-            this.btn_relatorio.Size = new System.Drawing.Size(235, 36);
-            this.btn_relatorio.TabIndex = 14;
-            this.btn_relatorio.Text = "                Gerir relatórios";
-            this.btn_relatorio.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_relatorio.UseVisualStyleBackColor = false;
-            this.btn_relatorio.Click += new System.EventHandler(this.btn_relatorio_Click);
-            // 
-            // panel_datalhes_devolucoes
-            // 
-            this.panel_datalhes_devolucoes.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(16)))), ((int)(((byte)(21)))));
-            this.panel_datalhes_devolucoes.Controls.Add(this.iconButton8);
-            this.panel_datalhes_devolucoes.Controls.Add(this.iconButton7);
-            this.panel_datalhes_devolucoes.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel_datalhes_devolucoes.Location = new System.Drawing.Point(0, 573);
-            this.panel_datalhes_devolucoes.Name = "panel_datalhes_devolucoes";
-            this.panel_datalhes_devolucoes.Size = new System.Drawing.Size(218, 94);
-            this.panel_datalhes_devolucoes.TabIndex = 16;
-            // 
-            // iconButton8
-            // 
-            this.iconButton8.BackColor = System.Drawing.Color.Transparent;
-            this.iconButton8.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.iconButton8.FlatAppearance.BorderSize = 0;
-            this.iconButton8.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.iconButton8.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.iconButton8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.iconButton8.Font = new System.Drawing.Font("Century Gothic", 10F);
-            this.iconButton8.ForeColor = System.Drawing.Color.White;
-            this.iconButton8.IconChar = FontAwesome.Sharp.IconChar.PeopleCarry;
-            this.iconButton8.IconColor = System.Drawing.Color.Salmon;
-            this.iconButton8.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.iconButton8.IconSize = 27;
-            this.iconButton8.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.iconButton8.Location = new System.Drawing.Point(0, 44);
-            this.iconButton8.Name = "iconButton8";
-            this.iconButton8.Size = new System.Drawing.Size(235, 36);
-            this.iconButton8.TabIndex = 13;
-            this.iconButton8.Text = "                  Detalhes";
-            this.iconButton8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.iconButton8.UseVisualStyleBackColor = false;
-            // 
-            // iconButton7
-            // 
-            this.iconButton7.BackColor = System.Drawing.Color.Transparent;
-            this.iconButton7.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.iconButton7.FlatAppearance.BorderSize = 0;
-            this.iconButton7.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.iconButton7.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.iconButton7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.iconButton7.Font = new System.Drawing.Font("Century Gothic", 10F);
-            this.iconButton7.ForeColor = System.Drawing.Color.White;
-            this.iconButton7.IconChar = FontAwesome.Sharp.IconChar.SackXmark;
-            this.iconButton7.IconColor = System.Drawing.Color.SpringGreen;
-            this.iconButton7.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.iconButton7.IconSize = 27;
-            this.iconButton7.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.iconButton7.Location = new System.Drawing.Point(0, 2);
-            this.iconButton7.Name = "iconButton7";
-            this.iconButton7.Size = new System.Drawing.Size(235, 36);
-            this.iconButton7.TabIndex = 12;
-            this.iconButton7.Text = "Devoluções";
-            this.iconButton7.UseVisualStyleBackColor = false;
-            // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.btn_devolucoes);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel1.Location = new System.Drawing.Point(0, 533);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(218, 40);
-            this.panel1.TabIndex = 15;
-            // 
-            // btn_devolucoes
-            // 
-            this.btn_devolucoes.BackColor = System.Drawing.Color.Transparent;
-            this.btn_devolucoes.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btn_devolucoes.Enabled = false;
-            this.btn_devolucoes.FlatAppearance.BorderSize = 0;
-            this.btn_devolucoes.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.btn_devolucoes.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(10)))), ((int)(((byte)(20)))));
-            this.btn_devolucoes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_devolucoes.ForeColor = System.Drawing.Color.White;
-            this.btn_devolucoes.IconChar = FontAwesome.Sharp.IconChar.PeoplePulling;
-            this.btn_devolucoes.IconColor = System.Drawing.Color.Crimson;
-            this.btn_devolucoes.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btn_devolucoes.IconSize = 35;
-            this.btn_devolucoes.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_devolucoes.Location = new System.Drawing.Point(0, 0);
-            this.btn_devolucoes.Name = "btn_devolucoes";
-            this.btn_devolucoes.Size = new System.Drawing.Size(235, 36);
-            this.btn_devolucoes.TabIndex = 11;
-            this.btn_devolucoes.Text = "           Gerir devoluções";
-            this.btn_devolucoes.UseVisualStyleBackColor = false;
-            this.btn_devolucoes.Click += new System.EventHandler(this.btn_devolucoes_Click);
+            this.iconButton10.Click += new System.EventHandler(this.iconButton10_Click);
             // 
             // panel_vendas_detalhes
             // 
@@ -726,10 +529,6 @@
             this.panel_menu_principal.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
-            this.panel_detalhes_relatorios.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
-            this.panel_datalhes_devolucoes.ResumeLayout(false);
-            this.panel1.ResumeLayout(false);
             this.panel_vendas_detalhes.ResumeLayout(false);
             this.panel_vendas_principal.ResumeLayout(false);
             this.panel_estatico.ResumeLayout(false);
@@ -746,7 +545,6 @@
         private System.Windows.Forms.Panel panel_centro;
         private System.Windows.Forms.Panel panel_informacao;
         private FontAwesome.Sharp.IconButton BtnAluno;
-        private FontAwesome.Sharp.IconButton btn_devolucoes;
         private FontAwesome.Sharp.IconButton iconButton5;
         private FontAwesome.Sharp.IconButton BtnTurmas;
         private FontAwesome.Sharp.IconButton btn_categoria;
@@ -757,17 +555,8 @@
         private System.Windows.Forms.Panel panel_vendas_detalhes;
         private FontAwesome.Sharp.IconButton BtnAutores;
         private FontAwesome.Sharp.IconButton BtnLivros;
-        private System.Windows.Forms.Panel panel_datalhes_devolucoes;
-        private FontAwesome.Sharp.IconButton iconButton8;
-        private FontAwesome.Sharp.IconButton iconButton7;
-        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel3;
         private FontAwesome.Sharp.IconButton iconButton10;
-        private System.Windows.Forms.Panel panel_detalhes_relatorios;
-        private FontAwesome.Sharp.IconButton iconButton9;
-        private FontAwesome.Sharp.IconButton btn_relatorios_vendas;
-        private System.Windows.Forms.Panel panel2;
-        private FontAwesome.Sharp.IconButton btn_relatorio;
         private System.Windows.Forms.Panel panel4;
         private FontAwesome.Sharp.IconButton iconButton12;
         private FontAwesome.Sharp.IconButton iconButton11;

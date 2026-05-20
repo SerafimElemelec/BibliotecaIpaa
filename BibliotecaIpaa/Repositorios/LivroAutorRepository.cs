@@ -13,11 +13,12 @@ public class LivroAutorRepository : BaseRepository
     {
         var conn = _connectionFactory.CreateConnection();
 
-        string sql = @"SELECT 
+        string sql = @"
+                    SELECT 
                         A.Nome AS Autor,
-                        LA.IdAutor AS IdAutor,
-                        L.Titulo AS Titulo,
-                        LA.IdLivro AS IdLivro
+                        LA.IdAutor,
+                        L.Titulo AS Livro, 
+                        LA.IdLivro
                     FROM LivroAutor LA
                     JOIN Livro L ON LA.IdLivro = L.Id
                     JOIN Autor A ON LA.IdAutor = A.Id

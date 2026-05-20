@@ -15,22 +15,23 @@ public class EmprestimoRepository : BaseRepository
     {
         var conn = _connectionFactory.CreateConnection();
 
-        string sql = @"SELECT 
-                 E.Id AS Id,
-                 A.Nome AS Nome,
-                 A.Sobrenome AS SobreNome,
-                 A.Id AS IdAluno,
-                 L.Titulo AS Livro,
-                 L.Id AS IdAluno,
-                 E.DataEmprestimo AS DataEmprestimo,
-                 E.DataDevolucao AS DataDevolucao,
-                 E.DataPrevista AS DataPrevista,
-                 E.Estado AS Estado
-            FROM Emprestimo E
-                JOIN Aluno A ON E.IdAluno = A.Id
-                JOIN Livro L ON E.IdLivro = L.Id
-            ORDER BY E.Id DESC;
-         ";
+        string sql = @"
+                  SELECT 
+                        E.Id,
+                        A.Id AS IdAluno,
+                        A.Nome AS Nome,
+                        A.Sobrenome AS Sobrenome,
+                        L.Id AS IdLivro,
+                        L.Titulo AS Titulo,
+                        E.DataEmprestimo,
+                        E.DataDevolucao,
+                        E.DataPrevista,
+                        E.Estado
+                    FROM Emprestimo E
+                    JOIN Aluno A ON E.IdAluno = A.Id
+                    JOIN Livro L ON E.IdLivro = L.Id
+                    ORDER BY E.Id DESC;
+                 ";
         return await conn.QueryAsync<EmprestimoDTO>(sql);
     }
 

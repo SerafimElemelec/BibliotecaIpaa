@@ -14,5 +14,7 @@ namespace BibliotecaIpaa.Repositorios.DTOs
         public int IdTurma { get; set; }
 
         public DateTime DataCadastro { get; set; }
+
+        public string NomeCompleto => Nome + " " + SobreNome;
     }
 }
